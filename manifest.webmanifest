@@ -1,0 +1,9 @@
+{
+  "name": "Ekonomikompis",
+  "short_name": "Ekonomikompis",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5fb",
+  "theme_color": "#203b5b"
+}
