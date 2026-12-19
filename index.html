@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081a33">
+<title>Ekonomikompis</title>
+<style>
+:root{--green:#142d4e;--mint:#e7eef8;--bg:#f3f6fb;--card:#fff;--muted:#68758a;--line:#e5eaf2;--red:#c34d55;--good:#16845b;--blue:#4779c7;--gold:#d79b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17243a;font:16px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#081a33,#12345b);color:white;padding:24px 18px 24px;border-radius:0 0 26px 26px;box-shadow:0 12px 30px #142d4e22}
+.brand{font-size:13px;letter-spacing:1.5px;font-weight:800}.hero{font-size:36px;font-weight:850;letter-spacing:-1.2px;margin:15px 0 2px}.sub{color:#c6d9ce;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.tabs{display:flex;gap:6px;overflow:auto;background:#e7edf5;padding:5px;border-radius:14px;margin:0 0 18px}
+.tabs button{border:0;background:transparent;padding:10px 12px;border-radius:9px;white-space:nowrap;color:#526058;font-weight:650}
+.tabs button.active{background:white;color:var(--green);box-shadow:0 2px 8px #142d4e16}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #1d35570a}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.big{font-size:28px;font-weight:800}.green{color:var(--good)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:linear-gradient(145deg,#f1f5fb,#f8faff);padding:15px;border:1px solid #e8eef7;border-radius:15px}.tile .big{font-size:21px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d6ded8;border-radius:10px;font:inherit;background:white;color:#18231d}
+button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:13px 16px;font-weight:750;width:100%;font-size:15px;margin-top:12px}
+button.secondary{background:#edf2ee;color:var(--green);border:0;border-radius:10px;padding:10px 12px;font-weight:700}
+button.danger{background:#fff0ef;color:var(--red);border:0;border-radius:9px;padding:7px 10px}
+.progress{height:9px;border-radius:20px;background:#e8ede9;overflow:hidden;margin:6px 0}.bar{height:100%;background:linear-gradient(90deg,#2c9b73,#66c59a);border-radius:20px}
+.notice{background:#edf4fb;border:1px solid #dce8f7;border-radius:14px;padding:14px;font-size:13px;line-height:1.55;color:#344c6c}
+.hidden{display:none!important}.chart-area{width:100%;min-height:150px;display:flex;align-items:center;justify-content:center}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 2px 10px}.donut{width:138px;height:138px;border-radius:50%;position:relative;flex:0 0 138px;filter:drop-shadow(0 7px 12px #243d5b18);padding:17px}.donut:after{content:"";position:absolute;inset:18px;background:linear-gradient(145deg,#fff,#f7f9fc);border:1px solid #edf1f6;border-radius:50%;box-shadow:inset 0 2px 8px #1c35570b}.donut-center{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;color:var(--muted)}.donut-center b{font-size:17px;color:#17243a;letter-spacing:-.4px}.info-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid #b8c6d8;background:#fff;color:#4779c7;font-size:12px;font-weight:800;cursor:pointer;margin-left:5px;vertical-align:middle}.info-panel{display:none;background:#f0f5fb;border:1px solid #dce7f4;color:#405675;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.55;margin-top:9px}.info-panel.open{display:block}.finance-line{border-bottom:1px solid #edf1f6}.finance-line:last-child{border-bottom:0}.finance-line summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,auto) 16px;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;font-size:14px;font-weight:650}.finance-line summary::-webkit-details-marker{display:none}.finance-line summary:after{content:"＋";grid-column:3;color:#7890ad;font-size:15px;text-align:right}.finance-line[open] summary:after{content:"−"}.finance-line .amount{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.finance-line>.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,auto) 16px;align-items:center;gap:12px;padding:12px 2px}.finance-line>.row:after{content:"";grid-column:3}.finance-line .detail-list{background:#f5f8fc;border-radius:12px;padding:5px 12px;margin:0 0 10px}.finance-line .detail-list .row{font-size:12px;padding:7px 0}.month-divider{margin:12px 0;padding:14px 12px;border-radius:13px;background:#edf4fb;border:1px solid #dfeaf6;font-size:15px}
+.month-divider .amount{font-size:17px}
+
+.calc-disclosure{display:block;cursor:pointer}
+.calc-disclosure>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.calc-disclosure>summary::-webkit-details-marker{display:none}
+.calc-disclosure>summary:after{content:"＋";color:#7890ad;font-size:14px;margin-left:4px}
+.calc-disclosure[open]>summary:after{content:"−"}
+.calc-disclosure .calc-explanation{grid-column:1/-1;margin-top:10px;padding-top:9px;border-top:1px solid #dce7f4;font-size:12px;font-weight:500;color:#52647d}
+.calc-explanation>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.calc-explanation b{color:#243b5a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-explanation .calc-result{border-top:1px solid #dce7f4;margin-top:5px;padding-top:9px;font-weight:800;color:#243b5a}
+.finance-total{display:flex;justify-content:space-between;gap:12px;padding:13px 10px;margin-top:8px;background:#edf4fb;border-radius:12px;font-weight:800}.finance-subtitle{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 8px}.legend{flex:1;min-width:145px}.legend-item{display:flex;align-items:center;gap:9px;font-size:12px;padding:7px 0;border-bottom:1px solid #f0f3f7}.legend-item:last-child{border-bottom:0}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:0 0 9px}.chart-svg{width:100%;height:auto;max-height:210px}.chart-empty{font-size:13px;color:var(--muted);padding:20px;text-align:center}.metric-note{font-size:12px;color:var(--muted);margin-top:5px}
+.month-left-card{padding:16px 17px}
+.month-left-card>.big{font-size:30px;margin:3px 0 8px}
+.month-left-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}
+.month-left-foot b{color:#243b5a;font-size:13px;font-variant-numeric:tabular-nums}
+.weekly-card{padding:15px}
+.weekly-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.weekly-heading h3{margin:0 0 4px}
+.weekly-heading p{margin:0;font-size:12px}
+.week-badge{flex:none;border-radius:999px;background:#e8f4ed;color:#23784f;padding:6px 10px;font-size:11px;font-weight:800}
+.weekly-current{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 8px}
+.weekly-current .big{font-size:23px}
+.weekly-period-total{text-align:right;font-size:12px;color:var(--muted)}
+.weekly-period-total b{display:block;color:#243b5a;font-size:15px;margin-top:3px}
+.weekly-details{border-top:1px solid var(--line);margin-top:8px;padding-top:9px}
+.weekly-details summary{cursor:pointer;list-style:none;font-size:13px;font-weight:750;color:#4779c7;display:flex;justify-content:space-between;align-items:center}
+.weekly-details summary::-webkit-details-marker{display:none}
+.weekly-details summary:after{content:"＋";font-size:16px}
+.weekly-details[open] summary:after{content:"−"}
+.weekly-details #weeklyPeriods{padding-top:6px}
+.week-period{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.week-period:last-child{border-bottom:0}
+.week-period .period-date{font-size:13px;font-weight:750;color:#243b5a}
+.week-period .period-status{font-size:11px;color:var(--muted);margin-top:3px}
+.week-period .period-amount{text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.week-period .period-remaining{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.week-period.current{background:#f2f7fc;border-radius:12px;padding:11px 10px;margin:3px 0}
+.week-period.current .period-date{color:var(--blue)}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+small{color:var(--muted)}footer{text-align:center;color:#87918b;font-size:12px;padding:20px}
+@media(min-width:650px){header{padding:28px max(24px,calc((100vw - 720px)/2))}.hero{font-size:40px}}
+
+.top-summary-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"left budget";direction:ltr;width:100%;gap:14px;align-items:stretch}
+.top-summary-grid>.month-left-card{grid-area:left;grid-column:1;grid-row:1}
+.top-summary-grid>.card:not(.month-left-card){grid-area:budget;grid-column:2;grid-row:1}
+.top-summary-grid>.card{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:620px){.top-summary-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"left" "budget"} .top-summary-grid>.month-left-card,.top-summary-grid>.card:not(.month-left-card){grid-column:1;grid-row:auto}}
+
+.top-summary-grid .donut{width:138px;height:138px;flex-basis:138px}
+.top-summary-grid .donut:after{inset:18px}
+.top-summary-grid .donut-wrap{gap:12px;padding:6px 0 8px}
+.top-summary-grid .chart-area{min-height:120px}
+
+.weekly-grand-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:13px 10px;border-top:2px solid #dce7f2;background:#f2f7fc;border-radius:0 0 11px 11px;font-size:13px;font-weight:800;color:#263d5b}
+.weekly-grand-total b{font-size:15px;color:#23784f;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.weekly-example{margin:2px 0 10px;padding:10px 11px;background:#f7f9fc;border:1px solid #e8eef5;border-radius:11px}
+.weekly-example-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#31445e}
+.weekly-example-heading span{font-size:10px;font-weight:700;color:#728198;background:#edf1f6;padding:4px 7px;border-radius:999px}
+.weekly-example-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.weekly-example-grid>div{display:grid;grid-template-columns:8px 1fr;column-gap:6px;align-items:center;font-size:12px;color:#65748a}
+.weekly-example-grid b{grid-column:2;color:#263d5b;font-size:14px;font-variant-numeric:tabular-nums}
+.example-dot{width:7px;height:7px;border-radius:50%;grid-row:span 2}
+.food-dot{background:#4b7fc7}.fun-dot{background:#d9a13e}
+.weekly-example p{margin:7px 0 0;color:#7a8798;font-size:10px;line-height:1.4}
+
+/* Fast bottenmeny */
+main{padding-bottom:112px}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e3eaf3;box-shadow:0 -8px 24px #142d4e12;backdrop-filter:blur(16px)}
+.nav-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#7a8798;font:700 10px inherit;padding:3px 1px;cursor:pointer}
+.nav-icon{display:none}
+.nav-item.active{color:#245b9b}
+.nav-center{color:#245b9b;transform:translateY(-5px)}
+.nav-center-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#173b68,#245b9b);color:white;font-size:27px;line-height:1;box-shadow:0 5px 13px #173b6833}
+@media(min-width:700px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,760px);border:1px solid #e3eaf3;border-bottom:0;border-radius:18px 18px 0 0}}
+.week-category-list{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.week-category{padding:9px 0;border-bottom:1px solid #edf1f6}
+.week-category:last-child{border-bottom:0}
+.week-category-top{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.week-category-top b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.week-category small{display:block;margin-top:3px;font-size:11px}
+
+
+.history-month{margin:14px 0}
+.history-month h3{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.history-total{font-weight:800;color:#243b5a;white-space:nowrap}
+.history-empty{padding:18px;text-align:center;color:var(--muted)}
+@media(max-width:620px){.top-summary-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"left" "budget"}}
+
+.bottom-nav{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:calc(100% - 28px)!important;max-width:760px!important;
+  bottom:10px!important;border:1px solid rgba(220,230,242,.95)!important;
+  border-radius:20px!important;background:rgba(255,255,255,.96)!important;
+  box-shadow:0 10px 32px rgba(24,43,70,.20),0 2px 8px rgba(24,43,70,.08)!important;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;
+  z-index:1000!important;
+}
+body{padding-bottom:105px!important}
+.nav-item{justify-content:center!important;min-height:44px!important;padding:4px 2px!important}
+.nav-center{transform:translateY(-8px)!important}
+.nav-center-icon{box-shadow:0 7px 18px rgba(23,59,104,.28)!important}
+
+/* Navigation: spacious, centered, floating; typography instead of icons. */
+.bottom-nav{
+  position:fixed!important;z-index:1000!important;left:50%!important;right:auto!important;
+  bottom:12px!important;transform:translateX(-50%)!important;
+  width:calc(100% - 24px)!important;max-width:760px!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;gap:4px!important;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;
+  background:rgba(255,255,255,.97)!important;border:1px solid #e4eaf2!important;
+  border-radius:24px!important;box-shadow:0 12px 34px rgba(8,26,51,.20),0 3px 9px rgba(8,26,51,.07)!important;
+  backdrop-filter:blur(18px)!important;
+}
+.nav-item{
+  min-width:0!important;min-height:54px!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;border:0!important;background:transparent!important;
+  color:#788397!important;font:600 13px/1.15 Inter,ui-sans-serif,system-ui,sans-serif!important;
+  letter-spacing:-.1px!important;padding:5px 2px!important;cursor:pointer!important;
+}
+.nav-item.active{color:#081a33!important;font-weight:750!important}
+.nav-center{transform:none!important;color:#081a33!important;font-weight:750!important}
+.nav-center-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:46px!important;height:46px!important;border-radius:50%!important;
+  background:#081a33!important;color:#fff!important;font-size:27px!important;line-height:1!important;
+  box-shadow:0 5px 13px rgba(8,26,51,.25)!important;margin-top:-22px!important;
+}
+body{padding-bottom:112px!important}
+@media(max-width:390px){.nav-item{font-size:11px!important}.bottom-nav{width:calc(100% - 16px)!important;padding-left:7px!important;padding-right:7px!important}}
+
+.next-month-card{padding:16px}
+.next-month-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.next-month-summary::-webkit-details-marker{display:none}
+.next-month-summary strong{display:block;font-size:16px;color:#17243a}
+.next-month-summary small{display:block;margin-top:4px;font-size:12px}
+.next-month-toggle{font-size:22px;color:#4779c7;font-weight:500}
+.next-month-card[open] .next-month-toggle{transform:rotate(45deg)}
+.next-month-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.next-month-grid label{font-size:12px;margin:9px 0 4px}
+.next-month-grid input{padding:10px;font-size:14px}
+.next-month-result{margin-top:14px;padding:12px;background:#f3f6fb;border-radius:13px;font-size:12px}
+.next-month-result>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.next-month-result b{white-space:nowrap;color:#243b5a}
+.next-month-result .next-month-total{border-top:1px solid #dce5f0;margin-top:5px;padding-top:9px;font-weight:800;font-size:13px}
+.next-month-total b{color:#16845b}
+@media(max-width:380px){.next-month-grid{grid-template-columns:1fr}}
+
+
+/* Premium floating bottom navigation with clear iconography */
+.bottom-nav{
+ position:fixed!important;z-index:1000!important;left:50%!important;right:auto!important;
+ bottom:12px!important;transform:translateX(-50%)!important;width:calc(100% - 24px)!important;
+ max-width:760px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:center!important;gap:3px!important;padding:10px 12px calc(9px + env(safe-area-inset-bottom))!important;
+ background:rgba(255,255,255,.97)!important;border:1px solid rgba(224,231,240,.95)!important;
+ border-radius:25px!important;box-shadow:0 14px 38px rgba(8,26,51,.19),0 3px 10px rgba(8,26,51,.06)!important;
+ backdrop-filter:blur(20px)!important;
+}
+.nav-item{
+ min-width:0!important;min-height:62px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;
+ border:0!important;background:transparent!important;color:#8792a2!important;
+ font:650 12px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:-.15px!important;
+ padding:3px 1px!important;cursor:pointer!important;
+}
+.nav-item.active{color:#102d50!important;font-weight:800!important}
+.nav-symbol{width:23px;height:23px;display:flex;align-items:center;justify-content:center}
+.nav-symbol svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.nav-center{color:#102d50!important;font-weight:800!important}
+.nav-center-icon{
+ width:52px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:50%!important;background:#081a33!important;color:#fff!important;font-size:30px!important;
+ line-height:1!important;box-shadow:0 7px 17px rgba(8,26,51,.30)!important;margin-top:-27px!important;
+ border:4px solid #fff!important;
+}
+body{padding-bottom:118px!important}
+.month-page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 18px}
+.month-page-heading h2{margin-bottom:3px}
+.month-switch{border:0;border-radius:14px;padding:11px 14px;font:750 12px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 3px 10px rgba(8,26,51,.08)}
+.month-switch.next{background:#eaf1f9;color:#102d50}
+.month-switch.back{background:#eaf1f9;color:#102d50}
+.month-switch span{font-size:16px;margin-left:4px}
+.next-month-card{padding:16px}
+.next-month-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.next-month-summary::-webkit-details-marker{display:none}
+.next-month-summary strong{display:block;font-size:16px;color:#17243a}
+.next-month-summary small{display:block;margin-top:4px;font-size:12px}
+.next-month-toggle{font-size:22px;color:#4779c7;font-weight:500}
+.next-month-card[open] .next-month-toggle{transform:rotate(45deg)}
+.next-month-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.next-month-grid label{font-size:12px;margin:9px 0 4px}
+.next-month-grid input{padding:10px;font-size:14px}
+.next-month-result{margin-top:14px;padding:12px;background:#f3f6fb;border-radius:13px;font-size:12px}
+.next-month-result>div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.next-month-result b{white-space:nowrap;color:#243b5a}
+.next-month-result .next-month-total{border-top:1px solid #dce5f0;margin-top:5px;padding-top:9px;font-weight:800;font-size:13px}
+.next-month-total b{color:#16845b}
+@media(max-width:390px){.nav-item{font-size:10px!important}.bottom-nav{width:calc(100% - 14px)!important;padding-left:6px!important;padding-right:6px!important}.month-switch{padding:9px 10px;font-size:11px}.month-page-heading{gap:7px}}
+
+.custom-budget-row{display:grid;grid-template-columns:1.2fr 1fr 1.3fr auto;gap:9px;align-items:end;padding:12px 0;border-bottom:1px solid #e8edf3}
+.custom-budget-row label,.next-custom-item{font-size:12px;font-weight:650}
+.custom-budget-row input,.custom-budget-row select,.next-custom-item input{width:100%;margin-top:5px}
+.next-custom-item{display:block;margin:10px 0}
+@media(max-width:600px){.custom-budget-row{grid-template-columns:1fr 1fr}.custom-budget-row label:first-child{grid-column:1/-1}}
+
+.custom-month-picker{margin:8px 0 14px}.custom-month-picker select{max-width:100%;margin-top:5px}
+.custom-add-form{display:grid;grid-template-columns:1.2fr .8fr 1.2fr auto;gap:9px;align-items:end;padding:12px;background:#f3f6fb;border-radius:12px;margin-bottom:16px}
+.custom-add-form label,.custom-item-edit label{font-size:12px;font-weight:650}
+.custom-add-form input,.custom-add-form select,.custom-item-edit input,.custom-item-edit select{width:100%;margin-top:5px}
+.custom-group{margin:15px 0}.custom-group h4{margin:0 0 8px;font-size:14px}
+.custom-item-card{padding:10px 0;border-bottom:1px solid #e8edf3}
+.custom-item-heading{display:flex;align-items:center;gap:10px}.custom-item-heading b{flex:1}
+.custom-edit-toggle{border:0;background:#edf3fa;color:#24527f;border-radius:9px;padding:7px 10px;font-weight:650}
+.custom-item-edit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px;padding:12px;background:#f7f9fc;border-radius:10px}
+.custom-item-actions{grid-column:1/-1;display:flex;gap:8px}
+.custom-item-actions button{width:auto}
+@media(max-width:620px){.custom-add-form{grid-template-columns:1fr 1fr}.custom-add-form label:first-child{grid-column:1/-1}.custom-add-form button{grid-column:1/-1}.custom-item-edit{grid-template-columns:1fr 1fr}.custom-item-edit label:first-child{grid-column:1/-1}}
+
+.budget-setting-row{padding:10px 0;border-bottom:1px solid #e8edf3}
+.budget-setting-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.budget-setting-summary>div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:1;min-width:0}
+.budget-setting-summary b{font-size:14px;color:#1b2b40}
+.budget-setting-summary span{font-size:13px;color:#687789;white-space:nowrap}
+.icon-edit{width:34px;height:34px;min-width:34px;border:1px solid #dce5ef;border-radius:10px;background:#f4f7fb;color:#234b76;font-size:17px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-edit:hover{background:#e8f0fa}
+.budget-setting-editor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding:13px;background:#f5f8fc;border:1px solid #e5ebf3;border-radius:12px}
+.budget-setting-editor label,.custom-add-form label{font-size:12px;font-weight:650;color:#35465a}
+.budget-setting-editor input,.budget-setting-editor select,.custom-add-form input,.custom-add-form select{width:100%;margin-top:5px}
+.budget-setting-actions{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.budget-setting-actions button,.add-budget-button{width:auto;min-width:92px;border-radius:10px;padding:9px 14px;font-weight:650}
+.budget-setting-actions .danger{background:#fff1f1;color:#a43d45;border:1px solid #f1d4d6}
+.custom-add-form{display:grid;grid-template-columns:1.2fr .8fr 1.2fr auto;gap:10px;align-items:end;padding:14px;background:#f4f7fb;border:1px solid #e6edf5;border-radius:13px;margin:12px 0 16px}
+.custom-group{margin:16px 0}.custom-group h4{margin:0 0 6px;font-size:13px;color:#52647a}
+@media(max-width:620px){.custom-add-form{grid-template-columns:1fr 1fr}.custom-add-form label:first-child{grid-column:1/-1}.custom-add-form button{grid-column:1/-1}.budget-setting-editor{grid-template-columns:1fr 1fr}}
+
+/* Budget settings: clearer section hierarchy and consistently aligned actions */
+#settings .card>h3{
+  display:flex;align-items:center;gap:10px;
+  margin:24px 0 12px!important;padding:11px 14px;
+  color:#17385d;background:linear-gradient(100deg,#e8f0fa 0%,#f3f6fb 100%);
+  border:1px solid #dce7f3;border-left:4px solid #17385d;
+  border-radius:11px;font-size:15px;font-weight:800;
+}
+#settings .card>label{display:block;margin:10px 0 6px;font-weight:700;color:#25364b}
+#settings .budget-setting-editor{align-items:end}
+#settings .budget-setting-actions{
+  display:grid;grid-template-columns:minmax(110px,140px) minmax(110px,140px);
+  justify-content:start;align-items:stretch;gap:10px;width:100%;margin-top:3px
+}
+#settings .budget-setting-actions button{
+  box-sizing:border-box;width:100%;min-width:0;height:40px;margin:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  line-height:1;padding:0 14px;border-radius:10px;font-size:13px;font-weight:750
+}
+#settings .budget-setting-actions .primary{background:#102f52;color:#fff;border:1px solid #102f52}
+#settings .budget-setting-actions .danger{background:#fff5f5;color:#a44750;border:1px solid #efd5d8}
+#settings .custom-add-form .add-budget-button{height:40px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:620px){
+ #settings .budget-setting-actions{grid-template-columns:1fr 1fr}
+ #settings .card>h3{margin-top:20px!important}
+}
+
+/* Match the section headers to the app's navy brand color, softened to 30%. */
+#settings .card>h3{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:22px 0 12px!important;
+  padding:12px 14px;
+  color:#102f52;
+  background:rgba(16,47,82,.30);
+  border:0;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:800;
+}
+
+.weekly-example{margin:12px 0 8px;padding:13px 15px;border:1px solid #e6edf5;border-radius:13px;background:linear-gradient(120deg,#f5f8fc,#f9fbfd)}
+.weekly-example-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#24374e;font-size:13px}
+.weekly-example-head span{font-size:11px;color:#748195;background:#e9eef5;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.weekly-example-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.weekly-example-split>div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:7px;font-size:12px;color:#687789}
+.weekly-example-split b{font-size:13px;color:#26384d}
+.example-dot{width:8px;height:8px;border-radius:50%}.food-dot{background:#4779c7}.fun-dot{background:#35a47a}
+.weekly-example small{display:block;color:#7a8796;font-size:11px;line-height:1.45}
+
+.week-allocation-editor{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:9px 0 2px;padding:11px 12px;background:#f6f9fd;border:1px solid #e6edf5;border-radius:11px}
+.week-allocation-title{grid-column:1/-1;font-size:12px;font-weight:800;color:#294667}
+.week-allocation-editor label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;color:#5e6f84}
+.week-allocation-editor input{width:100%;min-width:0;box-sizing:border-box;padding:8px 9px;border:1px solid #d9e2ec;border-radius:8px;background:#fff;color:#203650;font:inherit;font-size:13px}
+.week-allocation-editor small{grid-column:1/-1;font-size:10px;line-height:1.4}
+.weekly-example-note{font-size:10px;color:#7a8798;margin:6px 0 0}
+
+/* Weekly allocation: show the suggested split first; edit only on request. */
+.week-allocation-editor{margin-top:9px;padding-top:8px;border-top:1px solid #e8edf3}
+.allocation-edit-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:6px 11px!important;border:1px solid #dce5ef!important;border-radius:9px!important;background:#f5f8fc!important;color:#24466d!important;font-size:12px!important;font-weight:750!important;box-shadow:none!important;flex:0 0 auto!important}
+.allocation-pencil{font-size:16px;line-height:1}
+.allocation-edit-toggle.is-open{background:#eaf1f9!important}
+.allocation-edit-panel{margin-top:10px;padding:12px;background:#f5f8fc;border:1px solid #e2eaf3;border-radius:11px}
+.allocation-edit-panel.hidden{display:none!important}
+.allocation-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.allocation-inputs label{display:block;font-size:12px;font-weight:700;color:#31445a}
+.allocation-inputs input{width:100%;box-sizing:border-box;margin-top:5px}
+.allocation-save{margin-top:10px;min-width:100px;flex:0 0 auto!important}
+.allocation-error{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff0f0;color:#a52e38;font-size:12px;font-weight:650}
+.you-are-here{display:inline-block;padding:3px 7px;border-radius:20px;background:#dcebe5;color:#247653;font-size:10px;font-weight:850;letter-spacing:.04em}
+.week-period.current{border:1px solid #d9e7f5;background:#f0f6fc}
+.week-period.current .period-status{margin-top:5px}
+
+/* Refined weekly allocation preview and editor */
+#weeklyExample:empty{display:none!important}
+.week-allocation-editor{display:block!important;grid-column:1/-1;margin:10px 0 2px;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+.allocation-suggestion{padding:12px 14px;background:linear-gradient(135deg,#f3f7fc,#f8fafc);border:1px solid #e3ebf4;border-radius:12px}
+.allocation-suggestion-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#294667;font-size:12px;font-weight:800}
+.allocation-standard{padding:3px 8px;border-radius:20px;background:#e5edf7;color:#55718f;font-size:10px;font-weight:800}
+.allocation-suggestion-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.allocation-suggestion-values>div{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:7px;font-size:12px;color:#637286}
+.allocation-suggestion-values b{color:#203650;font-size:13px;font-variant-numeric:tabular-nums}
+.suggestion-dot{width:8px;height:8px;border-radius:50%;display:block}
+.suggestion-dot.food{background:#4779c7}.suggestion-dot.fun{background:#35a47a}
+.allocation-edit-toggle{margin-top:9px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px!important;border:1px solid #dce5ef!important;border-radius:9px!important;background:#fff!important;color:#24466d!important;font-size:12px!important;font-weight:750!important;box-shadow:0 2px 6px rgba(25,55,90,.05)!important}
+.allocation-edit-toggle.is-open{background:#edf3fa!important}
+.allocation-edit-panel{margin-top:9px;padding:13px;background:#f5f8fc;border:1px solid #e2eaf3;border-radius:11px}
+.allocation-edit-panel.hidden{display:none!important}
+.week-allocation-title{font-size:12px;font-weight:800;color:#294667;margin-bottom:9px}
+.allocation-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.allocation-inputs label{display:block;font-size:12px;font-weight:700;color:#31445a}
+.allocation-inputs input{width:100%;box-sizing:border-box;margin-top:5px}
+.allocation-edit-panel small{display:block;margin-top:8px;color:#6d7c8e;font-size:11px;line-height:1.45}
+.allocation-error{margin-top:9px;padding:9px 10px;border-radius:8px;background:#fff0f0;color:#a52e38;font-size:12px;font-weight:650}
+.allocation-save{margin-top:11px;min-width:120px;padding:9px 16px!important;border-radius:9px!important}
+.week-period.current{border:1px solid #d9e7f5;background:#f0f6fc}
+.you-are-here{display:inline-block;padding:3px 7px;border-radius:20px;background:#dcebe5;color:#247653;font-size:10px;font-weight:850;letter-spacing:.04em}
+
+.allocation-live-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;padding:10px 11px;border-radius:9px;background:#eaf1f9;color:#52677f;font-size:11px}
+.allocation-live-summary b{color:#203650;font-variant-numeric:tabular-nums}
+.allocation-live-summary strong{font-size:11px}
+.allocation-live-summary .allocation-surplus{color:#247653}
+.allocation-live-summary .allocation-even{color:#24466d}
+.allocation-live-summary.is-over{background:#fff0f0}
+
+/* Week planning: distinct, scannable weekly cards */
+.week-budget-breakdown{margin:8px 0 12px;padding:12px 14px;border:1px solid #e1eaf4;border-radius:12px;background:linear-gradient(135deg,#f4f8fd,#fbfcfe)}
+.week-budget-breakdown-head,.week-budget-breakdown-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.week-budget-breakdown-head{padding-bottom:8px;margin-bottom:5px;border-bottom:1px solid #e2eaf2;color:#294667;font-size:12px;font-weight:800}
+.week-budget-breakdown-head b{font-size:15px;color:#1b3554}
+.week-budget-breakdown-row{padding:5px 0;color:#607186;font-size:12px}
+.week-budget-breakdown-row span{display:flex;align-items:center;gap:7px}
+.week-budget-breakdown-row b{color:#263d57;font-variant-numeric:tabular-nums}
+.week-budget-breakdown-row.unallocated{margin-top:4px;padding-top:8px;border-top:1px dashed #d7e1ec;color:#718096}
+.week-budget-breakdown-row.unallocated b{color:#247653}
+.week-card{margin:11px 0!important;padding:14px!important;border:1px solid #cddff1!important;border-radius:14px!important;background:linear-gradient(135deg,#f0f6fd,#fff 75%)!important;box-shadow:0 4px 14px rgba(40,83,130,.08)!important}
+.week-card.current{background:linear-gradient(135deg,#f0f6fd,#fff 75%)!important;border-color:#cddff1!important;box-shadow:0 4px 14px rgba(40,83,130,.08)!important}
+.week-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:11px;border-bottom:1px solid #e8edf3}
+.week-number{margin-bottom:4px;color:#52749b;font-size:10px;font-weight:850;letter-spacing:.08em}
+.week-card-total{text-align:right;white-space:nowrap}
+.week-card-total span{display:block;color:#788696;font-size:10px}
+.week-card-total b{display:block;margin-top:3px;color:#1d3552;font-size:17px;font-variant-numeric:tabular-nums}
+.week-card-allocation{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 0}
+.week-card-allocation>div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 9px;border-radius:8px;background:#f5f8fc;color:#627286;font-size:11px}
+.week-card-allocation b{color:#29415d;font-size:12px;white-space:nowrap}
+.week-card-allocation .week-card-unassigned{grid-column:1/-1;background:#f7f9fb;color:#748295}
+.week-card-allocation .week-card-unassigned b{color:#247653}
+.week-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:9px;border-top:1px solid #edf0f4;color:#718093;font-size:11px}
+.week-card-footer b{font-size:12px}
+.week-card .week-allocation-editor{margin-top:12px!important;padding-top:11px!important;border-top:1px solid #e8edf3!important}
+@media(max-width:520px){.week-card{padding:11px!important}.week-card-allocation{gap:6px}.week-card-allocation>div{padding:7px;font-size:10px}.week-card-total b{font-size:15px}}
+
+/* Mobile-first weekly cards: avoid squeezed columns and broken amounts */
+@media(max-width:600px){
+  .week-card{width:100%;box-sizing:border-box;margin:10px 0!important;padding:12px!important;overflow:hidden}
+  .week-card-heading{align-items:flex-start;gap:8px}
+  .week-number{font-size:10px;letter-spacing:.07em}
+  .week-card-total{min-width:88px}
+  .week-card-total b{font-size:16px}
+  .week-card-allocation{grid-template-columns:1fr;gap:6px;padding:10px 0}
+  .week-card-allocation>div{width:100%;box-sizing:border-box;min-width:0;padding:9px 10px;font-size:12px}
+  .week-card-allocation>div span{min-width:0;overflow-wrap:anywhere}
+  .week-card-allocation b{font-size:13px;white-space:nowrap}
+  .week-card-footer{align-items:center;gap:8px;flex-wrap:wrap}
+  .week-card-footer span{flex:1 1 90px}
+  .week-card-footer b{flex:0 0 auto;white-space:nowrap}
+  .week-budget-breakdown{padding:11px 12px}
+  .week-budget-breakdown-row{font-size:12px}
+  .week-allocation-editor{width:100%;box-sizing:border-box}
+  .allocation-suggestion{padding:11px}
+  .allocation-suggestion-values{grid-template-columns:1fr 1fr;gap:8px}
+  .allocation-suggestion-values>div{grid-template-columns:8px minmax(0,1fr) auto;gap:5px;font-size:11px}
+  .allocation-suggestion-values b{font-size:12px;white-space:nowrap}
+  .allocation-edit-panel{padding:11px}
+  .allocation-inputs{grid-template-columns:1fr 1fr;gap:8px}
+  .allocation-inputs input{min-width:0}
+}
+@media(max-width:370px){
+  .week-card-heading{flex-direction:column}
+  .week-card-total{text-align:left}
+  .allocation-suggestion-values{grid-template-columns:1fr}
+  .allocation-suggestion-values>div{grid-template-columns:9px 1fr auto}
+}
+
+/* Final polish: compact first-week marker, clearer allocation total, no divider clutter */
+.you-are-here{
+  display:inline-flex!important;align-items:center;width:max-content;max-width:100%;
+  padding:2px 6px!important;margin-right:3px;border-radius:12px;
+  font-size:8px!important;line-height:1.25!important;letter-spacing:.035em;
+}
+.week-card-heading{border-bottom:0!important;padding-bottom:7px!important}
+.week-card-footer{border-top:0!important;padding-top:7px!important}
+.week-card-allocation .week-card-unassigned{border-top:0!important;margin-top:0!important;padding-top:8px!important}
+.week-card-allocation .week-card-allocated-total{
+  grid-column:1/-1;background:#edf4fb;color:#526b86;
+  border:1px solid #e1eaf4;font-weight:750
+}
+.week-card-allocation .week-card-allocated-total b{color:#1d3552;font-size:13px}
+@media(max-width:600px){
+  .week-card-allocation .week-card-allocated-total,
+  .week-card-allocation .week-card-unassigned{grid-column:1}
+  .you-are-here{font-size:8px!important;padding:2px 6px!important}
+}
+
+
+/* v23: remove redundant current-week summary and tighten week cards on phones */
+#weeklyExample{display:none!important}
+.week-card-heading{border:0!important;padding-bottom:5px!important}
+.week-card-footer{border:0!important;padding-top:5px!important}
+.week-card-allocation{row-gap:5px!important;padding:7px 0!important}
+.week-card-allocation>div{padding:6px 8px!important}
+@media(max-width:600px){
+  .week-card{padding:9px!important;margin:7px 0!important;border-radius:12px!important}
+  .week-card-heading{gap:5px!important}
+  .week-card-heading>div:first-child{min-width:0;flex:1}
+  .week-card-total{min-width:0!important;flex:0 0 auto}
+  .week-card-total span{font-size:9px!important}
+  .week-card-total b{font-size:14px!important}
+  .week-card-allocation{gap:4px!important;padding:6px 0!important}
+  .week-card-allocation>div{padding:5px 7px!important;font-size:10px!important;gap:5px!important}
+  .week-card-allocation b{font-size:11px!important}
+  .week-card-allocated-total{padding:5px 7px!important}
+  .week-card-footer{font-size:10px!important}
+  .week-card-footer b{font-size:11px!important}
+  .week-card .week-allocation-editor{margin-top:7px!important;padding-top:7px!important}
+  .you-are-here{font-size:7px!important;padding:1px 5px!important}
+}
+
+
+
+/* Veckokort: ta bort den överflödiga raden längst ned i nästa månads veckor
+   och placera veckonamn/budget tydligare högst upp i kortet. */
+/* Samma förenkling i veckokorten för både aktuell och nästa månad */
+.week-card-footer{display:none!important}
+.week-card{padding-top:7px!important}
+.week-card-heading{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  margin-top:0!important;
+  padding-top:0!important;
+}
+.week-card-heading>div:first-child{
+  align-self:flex-start!important;
+  margin-top:-18px!important;
+  padding-top:0!important;
+}
+.week-card-heading .week-number{margin-top:0!important}
+.week-card-total{align-self:flex-start!important}
+
+
+/* Veckokort – samma placering i aktuell månad och nästa månad */
+#weeklyPeriods .week-card,
+#nextWeeklyPeriods .week-card{
+  padding-top:5px!important;
+}
+#weeklyPeriods .week-card-heading,
+#nextWeeklyPeriods .week-card-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:3px!important;
+  padding-top:0!important;
+  margin-top:-4px!important;
+}
+#weeklyPeriods .week-card-heading>div:first-child,
+#nextWeeklyPeriods .week-card-heading>div:first-child{
+  align-self:flex-start!important;
+  margin-top:-4px!important;
+  margin-left:-4px!important;
+  padding:0!important;
+}
+#weeklyPeriods .week-card-heading .week-card-total,
+#nextWeeklyPeriods .week-card-heading .week-card-total{
+  align-self:flex-start!important;
+  text-align:left!important;
+  margin:0 0 0 -4px!important;
+  min-width:0!important;
+}
+#weeklyPeriods .week-card-total span,
+#nextWeeklyPeriods .week-card-total span,
+#weeklyPeriods .week-card-total b,
+#nextWeeklyPeriods .week-card-total b{
+  display:inline-block!important;
+  vertical-align:baseline!important;
+}
+#weeklyPeriods .week-card-total b,
+#nextWeeklyPeriods .week-card-total b{
+  margin:0 0 0 6px!important;
+}
+
+
+/* Datumrad: samma kompakta storlek som veckonumret, på båda månadsvyerna */
+#weeklyPeriods .week-card .period-date,
+#nextWeeklyPeriods .week-card .period-date{
+  font-size:10px!important;
+  line-height:1.3!important;
+  font-weight:850!important;
+  letter-spacing:.07em!important;
+  margin-top:1px!important;
+  color:#52749b!important;
+}
+/* Lyft hela vänsterinnehållet lite till och håll det i linje med första kategoriraden */
+#weeklyPeriods .week-card-heading>div:first-child,
+#nextWeeklyPeriods .week-card-heading>div:first-child{
+  margin-top:-7px!important;
+}
+#weeklyPeriods .week-card-heading .week-number,
+#nextWeeklyPeriods .week-card-heading .week-number{
+  margin-bottom:2px!important;
+}
+
+/* Finjustering: lyft köpknappen något utan att flytta texten */
+.nav-center-icon{transform:translateY(-5px)!important}
+
+</style>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#081a33">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ekonomiappen">
+</head>
+<body>
+<header>
+  <div class="brand">◈ EKONOMIAPPEN</div>
+  <div class="hero" id="headerIncome">10 000 kr</div>
+  <div class="sub">Disponibelt efter löneutmätning · Lön den 25:e</div>
+</header>
+<main>
+<nav class="bottom-nav" aria-label="Huvudmeny">
+  <button class="nav-item active" data-tab="home"><span class="nav-symbol"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Översikt</span></button>
+  <button class="nav-item" data-tab="history"><span class="nav-symbol"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span>Historik</span></button>
+  <button class="nav-item nav-center" data-tab="add" aria-label="Registrera köp"><span class="nav-center-icon">＋</span><span>Köp</span></button>
+  <button class="nav-item" data-tab="debts"><span class="nav-symbol"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 12h10M7 16h5"/></svg></span><span>Skulder</span></button>
+  <button class="nav-item" data-tab="settings"><span class="nav-symbol"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h4"/></svg></span><span>Budget</span></button>
+</nav>
+
+<section id="home">
+  <div class="month-page-heading"><div><h2>Din månad</h2><p class="muted">Se vad som finns kvar och vart pengarna går.</p></div><button class="month-switch next" id="goNextMonth">Nästa månad <span>→</span></button></div>
+<div class="top-summary-grid">
+  <div class="card month-left-card">
+    <div class="muted">Kvar denna månad <button class="info-btn" data-info="remainingInfo" aria-label="Förklaring av kvar denna månad">i</button></div>
+    <div class="big" id="remaining">–</div>
+    <div class="month-left-foot"><span>Planerat sparande</span><b id="bufferTile">–</b></div>
+    <div class="info-panel" id="remainingInfo">Det här är pengarna som återstår efter fasta kostnader, planerat sparande och eventuell planerad återbetalning. Registrerade köp under den aktuella löneperioden dras av. Vardagsbudgetarna är en plan för hur pengarna kan fördelas – de dras inte av en gång till här.</div>
+  </div>
+
+  <div class="card"><h3>Månadens budgetfördelning</h3><p class="muted">Så här är hela den rörliga månadsbudgeten planerad att fördelas.</p><div id="donutChart" class="chart-area"></div><div id="donutLegend"></div></div>
+</div>
+  <div class="card weekly-card" id="weeklyPlanCard">
+    <div class="weekly-heading">
+      <div><h3>Veckoplanering <button class="info-btn" data-info="weeklyPlanInfo" aria-label="Förklaring av veckoplaneringen">i</button></h3><p class="muted" id="weeklyHint">Veckans datum</p></div>
+      <span class="week-badge" id="weekBadge">Denna vecka</span>
+    </div>
+    <div class="info-panel" id="weeklyPlanInfo">Veckoplanen bygger på summan av dina vardagsbudgetar. Löneperioden börjar den 25:e. Första perioden går från lönedagen till söndag. Därefter följer hela veckor måndag–söndag. Varje köp dras av från rätt vecka och rätt kategori utifrån köpets datum. Tryck på ”Visa alla veckor” för att se hela löneperioden.</div>
+    <div class="weekly-current">
+      <div><div class="muted">Kvar denna vecka</div><div class="big" id="weeklyLeft">–</div></div>
+      <div class="weekly-period-total"><span>Veckans plan</span><b id="weeklyPlanned">–</b></div>
+    </div>
+    <div class="week-category-list" id="weeklyCategories" aria-label="Veckans budget per kategori"></div>
+    <div id="weeklyExample" class="weekly-example"></div>
+    <details class="weekly-details" id="weeklyDetails">
+      <summary>Visa alla veckor <span id="weeklyCount" class="muted"></span></summary>
+      <div id="weeklyPeriods"></div>
+    </details>
+  </div>
+  <div class="card"><h3>Budget jämfört med köp</h3><p class="muted">Följ hur mycket av varje kategori du har använt.</p><div id="categoryBars"></div></div>
+  <div class="card"><h3>Din ekonomiska fördelning</h3><div id="summary"></div></div>
+  <div class="card"><h3>Skuldutveckling</h3><p class="muted">Din privata skuld över tid när du registrerar lån och återbetalningar.</p><div id="debtChart" class="chart-area"></div></div>
+  <div class="card"><h3>Senaste köp</h3><div id="recent" class="muted">Inga köp registrerade ännu.</div></div>
+  <div class="notice"><b>Kom ihåg:</b> Pengar på kontot är inte automatiskt pengar som är fria att spendera. Veckobudgeten är en riktlinje baserad på återstående rörlig budget och dagar till nästa lön. Ge varje krona ett uppdrag.</div>
+</section>
+
+<section id="add" class="hidden">
+  <h2>Registrera ett köp</h2><p class="muted">Registrera gärna direkt efter varje köp. Köpets datum avgör vilken vecka och kategori som påverkas.</p>
+  <div class="card">
+    <label>Vad köpte du?</label><input id="purchaseName" placeholder="Exempel: lunch, NOCCO, cigaretter">
+    <label>Belopp (kr)</label><input id="purchaseAmount" type="number" min="0" step="1" placeholder="0">
+    <label>Kategori</label><select id="purchaseCategory"><option value="food">Mat</option><option value="drinks">Dryck / NOCCO</option><option value="cigs">Cigaretter</option><option value="other">Övrigt</option></select>
+    <button class="primary" id="addPurchase">Lägg till köp</button>
+  </div>
+  <div class="card"><h3>Alla registrerade köp</h3><div id="allPurchases" class="muted">Inga köp ännu.</div></div>
+</section>
+
+<section id="nextMonthView" class="hidden">
+  <div class="month-page-heading"><div><h2 id="nextMonthTitle">Kommande månad</h2><p class="muted" id="nextMonthSubtitle">Planera nästa löneperiod i förväg.</p></div><button class="month-switch back" id="backCurrentMonth"><span>←</span> Nuvarande</button></div>
+  <div class="top-summary-grid">
+    <div class="card month-left-card">
+      <div class="muted">Beräknat kvar nästa månad <button class="info-btn" data-info="nextRemainingInfo" aria-label="Förklaring">i</button></div>
+      <div class="big green" id="nextOverviewRemaining">–</div>
+      <div class="month-left-foot"><span>Planerat sparande</span><b id="nextOverviewBuffer">–</b></div>
+      <div class="info-panel" id="nextRemainingInfo">Beräkningen bygger på din planerade inkomst, fasta kostnader, sparande och återbetalning. Registrerade köp i den kommande perioden har ännu inte dragits av.</div>
+    </div>
+    <div class="card"><h3>Nästa månads budgetfördelning</h3><p class="muted">Så här planerar du att fördela nästa periods vardagsbudget.</p><div id="nextDonutChart" class="chart-area"></div><div id="nextDonutLegend"></div></div>
+  </div>
+  <div class="card weekly-card">
+    <div class="weekly-heading"><div><h3>Veckoplanering</h3><p class="muted" id="nextWeeklyHint">Nästa löneperiod</p></div><span class="week-badge">Planerad period</span></div>
+    <div class="weekly-current"><div><div class="muted">Planerat kvar</div><div class="big green" id="nextWeeklyLeft">–</div></div><div class="weekly-period-total"><span>Periodens plan</span><b id="nextWeeklyPlanned">–</b></div></div>
+    <div class="week-category-list" id="nextWeeklyCategories"></div>
+    <details class="weekly-details"><summary>Visa alla veckor <span class="muted" id="nextWeeklyCount"></span></summary><div id="nextWeeklyPeriods"></div></details>
+  </div>
+  <details class="card next-month-card" id="nextMonthDetails">
+    <summary class="next-month-summary"><span><strong>Planera nästa månad</strong><small id="nextMonthDates" class="muted">Justera budgeten i förväg</small></span><span class="next-month-toggle">＋</span></summary>
+    <p class="muted">Ändra beloppen här. Planen sparas separat och påverkar inte din nuvarande period.</p>
+    <div class="next-month-grid">
+      <div><label>Pengar in efter löneutmätning</label><input id="next_income" type="number" min="0" step="1"></div>
+      <div><label>Planerat sparande</label><input id="next_buffer" type="number" min="0" step="1"></div>
+      <div><label>Hyra</label><input id="next_rent" type="number" min="0" step="1"></div>
+      <div><label>Mobil</label><input id="next_mobile" type="number" min="0" step="1"></div>
+      <div><label>Gym</label><input id="next_gym" type="number" min="0" step="1"></div>
+      <div><label>Planerad återbetalning</label><input id="next_repayment" type="number" min="0" step="1"></div>
+      <div><label>Mat</label><input id="next_food" type="number" min="0" step="1"></div>
+      <div><label>Dryck / NOCCO</label><input id="next_drinks" type="number" min="0" step="1"></div>
+      <div><label>Cigaretter</label><input id="next_cigs" type="number" min="0" step="1"></div>
+      <div><label>Övrigt</label><input id="next_other" type="number" min="0" step="1"></div>
+    </div>
+    <h4 style="margin:14px 0 6px">Egna budgetposter</h4><div id="nextCustomBudgetInputs"></div>
+    <div class="next-month-result"><div><span>Kvar efter fasta kostnader, sparande och återbetalning</span><b id="next_available">–</b></div><div><span>Fördelat på vardagsbudget</span><b id="next_allocated">–</b></div><div class="next-month-total"><span>Ofördelat utrymme</span><b id="next_unallocated">–</b></div></div>
+    <button class="primary" id="saveNextMonthPlan">Spara plan för kommande månad</button><p class="muted" id="nextMonthSavedNote"></p>
+  </details>
+  <div class="card"><h3>Budgetöversikt</h3><div id="nextCategoryBars"></div></div>
+  <div class="card"><h3>Din ekonomiska fördelning</h3><div id="nextEconomicDistribution"></div></div>
+</section>
+
+<section id="history" class="hidden">
+  <h2>Historik</h2>
+  <p class="muted">Här samlas avslutade kalendermånader med alla registrerade köp och månadens totalsumma.</p>
+  <div id="historyMonths"></div>
+</section>
+
+<section id="debts" class="hidden">
+  <h2>Privata skulder</h2><p class="muted">Håll koll på gamla lån och nya lån separat från vardagsbudgeten.</p>
+  <div class="card">
+    <div class="muted">Uppskattad total privat skuld</div><div class="big" id="debtTotal">10 000 kr</div>
+    <label>Justera uppskattad skuld (kr)</label><input id="debtValue" type="number" min="0">
+    <button class="secondary" id="saveDebt">Spara skuld</button>
+  </div>
+  <div class="card">
+    <h3>Registrera förändring</h3>
+    <label>Nytt lån (ökar skulden)</label><input id="newDebt" type="number" min="0" placeholder="Belopp">
+    <button class="secondary" id="addDebt">Registrera nytt lån</button>
+    <label>Återbetalning (minskar skulden)</label><input id="payDebt" type="number" min="0" placeholder="Belopp">
+    <button class="secondary" id="repayDebt">Registrera återbetalning</button>
+    <label>Planerad återbetalning per månad (kr)</label><input id="plannedRepay" type="number" min="0">
+    <button class="secondary" id="saveRepay">Spara återbetalningsplan</button>
+    <p class="muted">Startvärdet är 10 000 kr och planerad återbetalning 0 kr. Skulden finns kvar i registret även när ni inte planerar att betala just nu.</p>
+  </div>
+</section>
+
+<section id="settings" class="hidden">
+  <h2>Budgetinställningar</h2><p class="muted">Ändra beloppen när ni får bättre koll. Alla belopp är per månad.</p>
+  <div class="card">
+    <label>Nettolön</label><input id="income" type="number" min="0">
+    <h3 style="margin-top:18px">Fasta kostnader</h3>
+    <div id="fixedBudgetFields"></div>
+    <h3 style="margin-top:18px">Rörliga månadsbudgetar</h3>
+    <div id="everydayBudgetFields"></div>
+    <h3 style="margin-top:18px">Egna budgetposter</h3>
+    <p class="muted">Välj period och lägg till kostnader. De hamnar automatiskt i vald kategori.</p>
+    <div id="customBudgetEditor"></div>
+    
+    <h3 style="margin-top:18px">Sparande och skulder</h3>
+    <label>Buffert per månad</label><input id="buffer" type="number" min="0">
+    <label>Planerad återbetalning till vänner</label><input id="repayment" type="number" min="0">
+    <button class="primary" id="saveBudget">Spara budget</button>
+  </div>
+  <div class="card">
+    <h3>Lönedag</h3>
+    <p class="muted">Appen räknar normalt med den 25:e. Om dagen är helg eller svensk bankfri dag flyttas den till närmast föregående bankdag. Ändra datum här om lönen kommer en annan dag.</p>
+    <label>Manuellt datum för aktuell löneperiod (valfritt)</label>
+    <input id="paydayOverride" type="date">
+    <button class="secondary" id="savePaydayOverride">Spara lönedatum</button>
+    <button class="secondary" id="clearPaydayOverride">Använd automatisk lönedag</button>
+    <p class="muted" id="paydayExplanation"></p>
+  </div>
+  <div class="card">
+    <h3>Data och säkerhetskopia</h3>
+    <p class="muted">Dina uppgifter sparas lokalt i webbläsaren på den här enheten. De synkas inte automatiskt mellan telefoner.</p>
+    <div class="actions"><button class="secondary" id="exportData">Exportera backup</button><button class="secondary" id="importButton">Importera backup</button></div>
+    <input id="importFile" type="file" accept="application/json" class="hidden">
+    <button class="danger" id="resetData" style="margin-top:12px">Radera all lokal data</button>
+  </div>
+</section>
+<footer>Ekonomiappen · Din ekonomi, lite tydligare</footer>
+</main>
+<script>
+const defaults={income:10000,rent:2000,mobile:1200,gym:299,food:1000,drinks:500,cigs:400,other:0,buffer:500,repayment:0,debt:10000,transactions:[],debtHistory:[{date:new Date().toISOString().slice(0,10),debt:10000,label:'Start'}]};
+let data;
+try{const saved=JSON.parse(localStorage.getItem('ekonomikompis-v1')||'{}');data={...defaults,...saved};if(saved.cigs===0)data.cigs=400;if(!Array.isArray(data.debtHistory)||!data.debtHistory.length)data.debtHistory=[{date:new Date().toISOString().slice(0,10),debt:Number(data.debt)||10000,label:'Start'}];if(!Array.isArray(data.customBudgetItems))data.customBudgetItems=[];if(!Array.isArray(data.hiddenBudgetFields))data.hiddenBudgetFields=[];data.customBudgetItems.forEach(item=>{if(!item.monthKey)item.monthKey=monthKey(payCycleBounds(new Date()).start)})}catch(e){data={...defaults}}
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(Number(n)||0).toLocaleString('sv-SE')+' kr';
+const n=k=>(data.hiddenBudgetFields||[]).includes(k)?0:Math.max(0,Number(data[k])||0);
+const cats={food:'Mat',drinks:'Dryck / NOCCO',cigs:'Cigaretter',other:'Övrigt'};
+function save(){localStorage.setItem('ekonomikompis-v1',JSON.stringify(data));render()}
+
+function customItems(){if(!Array.isArray(data.customBudgetItems))data.customBudgetItems=[];data.customBudgetItems.forEach(item=>{if(!item.monthKey)item.monthKey=monthKey(payCycleBounds(new Date()).start)});return data.customBudgetItems}
+function monthKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')}
+function currentBudgetMonth(){return monthKey(payCycleBounds(new Date()).start)}
+function nextBudgetMonth(){return monthKey(nextPayCycleBounds().start)}
+function monthLabel(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('sv-SE',{month:'long',year:'numeric'})}
+function itemsForMonth(key){return customItems().filter(item=>(item.monthKey||currentBudgetMonth())===key)}
+function customSums(planMode=false){
+ const key=planMode?nextBudgetMonth():currentBudgetMonth(),plan=data.nextMonthPlan||{};
+ return itemsForMonth(key).reduce((a,item)=>{
+  const saved=(plan.customBudgetItems||[]).find(x=>x.id===item.id);
+  const amount=Math.max(0,Number(planMode&&saved?saved.amount:item.amount)||0);
+  if(item.type==='fixed')a.fixed+=amount;else a.everyday+=amount;
+  return a;
+ },{fixed:0,everyday:0});
+}
+let customEditorMonth='current';
+function selectedCustomMonth(){return customEditorMonth==='next'?nextBudgetMonth():currentBudgetMonth()}
+
+const builtinBudgetFields=[
+ {key:'rent',name:'Hyra',type:'fixed'},
+ {key:'mobile',name:'Mobil',type:'fixed'},
+ {key:'gym',name:'Gym',type:'fixed'},
+ {key:'food',name:'Mat',type:'everyday'},
+ {key:'drinks',name:'Dryck / NOCCO',type:'everyday'},
+ {key:'cigs',name:'Cigaretter',type:'everyday'},
+ {key:'other',name:'Övrigt / hygien',type:'everyday'}
+];
+function renderBuiltinBudgetRows(type){
+ builtinBudgetFields.forEach(f=>{if(data.budgetFieldNames?.[f.key])f.name=data.budgetFieldNames[f.key]});
+ const host=$(type==='fixed'?'fixedBudgetFields':'everydayBudgetFields');if(!host)return;
+ const fields=builtinBudgetFields.filter(f=>f.type===type&&!(data.hiddenBudgetFields||[]).includes(f.key));
+ host.innerHTML=fields.map(f=>`<div class="budget-setting-row" data-key="${f.key}">
+  <div class="budget-setting-summary"><div><b>${f.name}</b><span>${money(n(f.key))} / mån</span></div>
+  <button type="button" class="icon-edit" aria-label="Redigera ${f.name}" title="Redigera">✎</button></div>
+  <div class="budget-setting-editor hidden"><label>Namn<input class="builtin-name" value="${f.name}"></label><label>Belopp per månad<input class="builtin-amount" type="number" min="0" value="${n(f.key)}"></label><div class="budget-setting-actions"><button type="button" class="primary builtin-save">Spara</button><button type="button" class="danger builtin-delete">Ta bort</button></div></div>
+ </div>`).join('')||'<p class="muted">Inga poster i den här gruppen.</p>';
+ host.querySelectorAll('.icon-edit').forEach(btn=>btn.onclick=()=>btn.closest('.budget-setting-row').querySelector('.budget-setting-editor').classList.toggle('hidden'));
+ host.querySelectorAll('.builtin-save').forEach(btn=>btn.onclick=()=>{
+  const row=btn.closest('.budget-setting-row'),key=row.dataset.key,field=builtinBudgetFields.find(x=>x.key===key);
+  data[key]=Math.max(0,Number(row.querySelector('.builtin-amount').value)||0);
+  field.name=row.querySelector('.builtin-name').value.trim()||field.name;
+  data.budgetFieldNames=data.budgetFieldNames||{};data.budgetFieldNames[key]=field.name;save();
+ });
+ host.querySelectorAll('.builtin-delete').forEach(btn=>btn.onclick=()=>{
+  const row=btn.closest('.budget-setting-row'),key=row.dataset.key;
+  if(!confirm('Ta bort '+(builtinBudgetFields.find(x=>x.key===key)?.name||'budgetpost')+' från budgeten?'))return;
+  data.hiddenBudgetFields=data.hiddenBudgetFields||[];if(!data.hiddenBudgetFields.includes(key))data.hiddenBudgetFields.push(key);save();
+ });
+}
+function customItemRow(item){
+ const esc=String(item.name||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+ return `<div class="budget-setting-row custom-item-card" data-id="${item.id}">
+  <div class="budget-setting-summary"><div><b>${esc}</b><span>${money(item.amount)} / mån</span></div><button type="button" class="icon-edit custom-edit-toggle" aria-label="Redigera ${esc}" title="Redigera">✎</button></div>
+  <div class="budget-setting-editor custom-item-edit hidden"><label>Namn<input class="edit-name" value="${esc}"></label><label>Belopp per månad<input class="edit-amount" type="number" min="0" value="${Number(item.amount)||0}"></label><label>Placering<select class="edit-type"><option value="fixed" ${item.type==='fixed'?'selected':''}>Fasta kostnader</option><option value="everyday" ${item.type!=='fixed'?'selected':''}>Rörliga månadsbudgetar</option></select></label><div class="budget-setting-actions"><button type="button" class="primary custom-item-save">Spara</button><button type="button" class="danger custom-item-delete">Radera</button></div></div>
+ </div>`;
+}
+function renderCustomBudgetEditor(){
+ renderBuiltinBudgetRows('fixed');renderBuiltinBudgetRows('everyday');
+ const host=$('customBudgetEditor');if(!host)return;
+ const key=selectedCustomMonth(),items=itemsForMonth(key);
+ host.innerHTML=`
+ <div class="custom-month-picker"><label>Gäller löneperiod / månad<select id="customMonthSelect"><option value="current" ${customEditorMonth==='current'?'selected':''}>${monthLabel(currentBudgetMonth())} – nuvarande period</option><option value="next" ${customEditorMonth==='next'?'selected':''}>${monthLabel(nextBudgetMonth())} – nästa period</option></select></label></div>
+ <div class="custom-add-form"><label>Namn<input id="newCustomName" placeholder="Ex. Oförutsedd kostnad"></label><label>Belopp per månad<input id="newCustomAmount" type="number" min="0" placeholder="0"></label><label>Placering<select id="newCustomType"><option value="fixed">Fasta kostnader</option><option value="everyday">Rörliga månadsbudgetar</option></select></label><button type="button" class="secondary add-budget-button" id="createCustomItem">+ Lägg till</button></div>
+ <div class="custom-group"><h4>Egna fasta kostnader</h4>${items.filter(x=>x.type==='fixed').map(customItemRow).join('')||'<p class="muted">Inga egna fasta kostnader.</p>'}</div>
+ <div class="custom-group"><h4>Egna rörliga månadsbudgetar</h4>${items.filter(x=>x.type!=='fixed').map(customItemRow).join('')||'<p class="muted">Inga egna rörliga budgetposter.</p>'}</div>`;
+ $('customMonthSelect').onchange=e=>{customEditorMonth=e.target.value;renderCustomBudgetEditor()};
+ $('createCustomItem').onclick=()=>{const name=$('newCustomName').value.trim();if(!name){$('newCustomName').focus();return}customItems().push({id:'custom_'+Date.now(),name,amount:Math.max(0,Number($('newCustomAmount').value)||0),type:$('newCustomType').value,monthKey:key});save()};
+ host.querySelectorAll('.custom-edit-toggle').forEach(btn=>btn.onclick=()=>btn.closest('.custom-item-card').querySelector('.custom-item-edit').classList.toggle('hidden'));
+ host.querySelectorAll('.custom-item-save').forEach(btn=>btn.onclick=()=>{const row=btn.closest('.custom-item-card'),item=customItems().find(x=>x.id===row.dataset.id);if(!item)return;item.name=row.querySelector('.edit-name').value.trim()||'Egen kostnad';item.amount=Math.max(0,Number(row.querySelector('.edit-amount').value)||0);item.type=row.querySelector('.edit-type').value;item.monthKey=key;save()});
+ host.querySelectorAll('.custom-item-delete').forEach(btn=>btn.onclick=()=>{if(!confirm('Vill du ta bort den här budgetposten?'))return;data.customBudgetItems=data.customBudgetItems.filter(x=>x.id!==btn.closest('.custom-item-card').dataset.id);save()});
+}
+
+function totals(){let extra=customSums(),fixed=n('rent')+n('mobile')+n('gym')+extra.fixed,budget=['food','drinks','cigs','other'].reduce((s,k)=>s+n(k),0)+extra.everyday,cycle=payCyclePeriods(new Date(),0),cycleStart=dateKey(cycle[0].start),cycleEnd=dateKey(cycle[cycle.length-1].end),spent=data.transactions.filter(t=>{let d=String(t.date||'').slice(0,10);return d>=cycleStart&&d<cycleEnd}).reduce((s,t)=>s+(Number(t.amount)||0),0),available=n('income')-fixed-n('buffer');return {fixed,budget,spent,remaining:available-spent,unallocated:available-spent-budget-n('repayment')}}
+function chartColor(i){return ['#4779c7','#35a47a','#e0a13c','#9a78c7'][i%4]}
+function drawCharts(){
+ const keys=Object.keys(cats),vals=keys.map(k=>n(k));
+ const extraItems=itemsForMonth(currentBudgetMonth()).filter(x=>x.type==='everyday');
+ const labels=[...keys.map(k=>cats[k]),...extraItems.map(x=>x.name)];
+ const amounts=[...vals,...extraItems.map(x=>Math.max(0,Number(x.amount)||0))];
+ const total=amounts.reduce((a,b)=>a+b,0);
+ let start=0,stops=amounts.map((v,i)=>{let from=total?start/total*100:0;start+=v;return `${chartColor(i)} ${from}% ${total?start/total*100:0}%`});
+ $('donutChart').innerHTML=total?`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"><div class="donut-center"><b>${money(total)}</b><span>budget</span></div></div><div class="legend">${labels.map((label,i)=>`<div class="legend-item"><i class="dot" style="background:${chartColor(i)}"></i><span>${label}</span><b style="margin-left:auto">${money(amounts[i])}</b></div>`).join('')}</div></div>`:'<div class="chart-empty">Lägg in budgetar för att se fördelningen.</div>';
+ $('donutLegend').innerHTML='';
+ const txs=data.transactions;
+ $('categoryBars').innerHTML=[...keys.map((k,i)=>({key:k,label:cats[k],budget:n(k),i})),...extraItems.map((item,i)=>({key:'custom:'+item.id,label:item.name,budget:Math.max(0,Number(item.amount)||0),i:keys.length+i}))].map(item=>{
+  const spent=txs.filter(x=>x.category===item.key).reduce((a,x)=>a+(Number(x.amount)||0),0),budget=item.budget,pct=budget?Math.min(100,spent/budget*100):(spent?100:0),over=spent>budget;
+  return `<div style="margin:14px 0"><div class="row"><b>${item.label}</b><span>${money(spent)} <small>av ${money(budget)}</small></span></div><div class="progress"><div class="bar" style="width:${pct}%;background:${over?'#c34d55':chartColor(item.i)}"></div></div><small>${over?'Över budget med '+money(spent-budget):money(budget-spent)+' kvar'}</small></div>`;
+ }).join('');
+
+ const hist=data.debtHistory||[];
+ if(hist.length<2){$('debtChart').innerHTML='<div class="chart-empty">Grafen fylls i när du registrerar ett nytt lån eller en återbetalning.</div>'}
+ else{
+  const w=320,h=145,pad=24,lo=Math.min(...hist.map(x=>x.debt)),hi=Math.max(...hist.map(x=>x.debt)),span=Math.max(1,hi-lo);
+  const pts=hist.map((x,i)=>`${pad+i*(w-2*pad)/Math.max(1,hist.length-1)},${h-pad-((x.debt-lo)/span)*(h-2*pad)}`).join(' ');
+  $('debtChart').innerHTML=`<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Skuldutveckling"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#dce3ed"/><polyline points="${pts}" fill="none" stroke="#4779c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${hist.map((x,i)=>{let [cx,cy]=pts.split(' ')[i].split(',');return `<circle cx="${cx}" cy="${cy}" r="4" fill="#4779c7"/>`}).join('')}<text x="${pad}" y="13" fill="#68758a" font-size="10">${money(hi)}</text><text x="${pad}" y="${h-4}" fill="#68758a" font-size="10">${hist[0].date}</text><text x="${w-pad}" y="${h-4}" fill="#68758a" font-size="10" text-anchor="end">${hist[hist.length-1].date}</text></svg>`;
+ }
+}
+
+const dayMs=86400000;
+function localDate(y,m,d){return new Date(y,m,d,12,0,0,0)}
+function addDays(date,days){const x=new Date(date);x.setDate(x.getDate()+days);return x}
+function dateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+function shortDate(date){return date.toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.','')}
+function easterSunday(year){
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  return localDate(year,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);
+}
+function swedishHolidays(year){
+  const dates=new Set();
+  const fixed=[[0,1],[0,6],[4,1],[5,6],[5,21],[10,1],[11,24],[11,25],[11,26]];
+  fixed.forEach(([m,d])=>dates.add(dateKey(localDate(year,m,d))));
+  const easter=easterSunday(year);
+  [-2,1,39,50].forEach(offset=>dates.add(dateKey(addDays(easter,offset))));
+  // Midsummer's Eve and All Saints' Day are treated as bank-free days.
+  for(let d=19;d<=25;d++){const x=localDate(year,5,d);if(x.getDay()===5){dates.add(dateKey(x));dates.add(dateKey(addDays(x,1)));break;}}
+  for(let d=31;d<=37;d++){const x=localDate(year,9,d);if(x.getDay()===6){dates.add(dateKey(x));break;}}
+  return dates;
+}
+function isBankDay(date){
+  const day=date.getDay();
+  return day!==0 && day!==6 && !swedishHolidays(date.getFullYear()).has(dateKey(date));
+}
+function previousBankDay(date){
+  let x=new Date(date);
+  while(!isBankDay(x)) x=addDays(x,-1);
+  return x;
+}
+function paydayForMonth(year,month){
+  const key=`${year}-${String(month+1).padStart(2,'0')}`;
+  if(data.paydayOverrides && data.paydayOverrides[key]){
+    const [y,m,d]=data.paydayOverrides[key].split('-').map(Number);
+    return localDate(y,m-1,d);
+  }
+  return previousBankDay(localDate(year,month,25));
+}
+function payCycleBounds(now=new Date()){
+  const thisMonth=paydayForMonth(now.getFullYear(),now.getMonth());
+  if(now>=thisMonth){
+    const next=paydayForMonth(now.getFullYear(),now.getMonth()+1);
+    return {start:thisMonth,end:next};
+  }
+  const prev=paydayForMonth(now.getFullYear(),now.getMonth()-1);
+  return {start:prev,end:thisMonth};
+}
+function payCyclePeriods(now=new Date(),budget=0){
+  const bounds=payCycleBounds(now),start=bounds.start,end=bounds.end,totalDays=Math.max(1,Math.round((end-start)/dayMs)),periods=[];
+  let cursor=new Date(start);
+  while(cursor<end){
+    // Weeks turn over on Sunday. Payday can end a week early.
+    let daysToSunday=(7-cursor.getDay())%7;
+    if(daysToSunday===0) daysToSunday=7;
+    let next=addDays(cursor,daysToSunday);
+    if(next>end) next=new Date(end);
+    periods.push({start:new Date(cursor),end:new Date(next),days:Math.round((next-cursor)/dayMs),totalDays});
+    cursor=next;
+  }
+  let assigned=0;
+  periods.forEach((period,i)=>{
+    period.amount=i===periods.length-1?Math.round(budget)-assigned:Math.round(budget*period.days/totalDays);
+    assigned+=period.amount;
+  });
+  return periods;
+}
+function weeklyPlanStore(scope){
+  if(scope==='next'){
+    if(!data.nextWeeklyPlans)data.nextWeeklyPlans={};
+    return data.nextWeeklyPlans;
+  }
+  if(!data.weeklyPlans)data.weeklyPlans={};
+  return data.weeklyPlans;
+}
+function weeklySplitFor(amount,weekKey,scope='current'){
+  const store=weeklyPlanStore(scope),saved=store[weekKey]||{};
+  const mat=saved.food!==undefined?Math.max(0,Number(saved.food)||0):Math.round(amount*.56);
+  const fun=saved.fun!==undefined?Math.max(0,Number(saved.fun)||0):Math.max(0,amount-mat);
+  return {food:mat,fun};
+}
+function updateAllocationPreview(editor,amount){
+  const food=Math.max(0,Math.round(Number(editor.querySelector('[data-field="food"]').value)||0));
+  const fun=Math.max(0,Math.round(Number(editor.querySelector('[data-field="fun"]').value)||0));
+  const total=food+fun,remaining=amount-total;
+  const summary=editor.querySelector('.allocation-live-summary');
+  if(summary){
+    summary.innerHTML=remaining>=0
+      ? `<span>Fördelat <b>${money(total)}</b> av ${money(amount)}</span><strong class="${remaining===0?'allocation-even':'allocation-surplus'}">${remaining===0?'Fullt fördelat':money(remaining)+' kr kvar att fördela eller spara'}</strong>`
+      : `<span>Fördelat <b>${money(total)}</b> av ${money(amount)}</span><strong class="red">Överskrider med ${money(-remaining)}</strong>`;
+    summary.classList.toggle('is-over',remaining<0);
+  }
+  const error=editor.querySelector('.allocation-error');
+  if(error && remaining>=0){error.classList.add('hidden');}
+}
+function saveWeeklyAllocation(scope,weekKey,amount,button){
+  const editor=button.closest('.week-allocation-editor');
+  const food=Math.max(0,Math.round(Number(editor.querySelector('[data-field="food"]').value)||0));
+  const fun=Math.max(0,Math.round(Number(editor.querySelector('[data-field="fun"]').value)||0));
+  const total=food+fun;
+  if(total>amount){
+    const error=editor.querySelector('.allocation-error');
+    error.textContent=`Summan är ${money(total)} men veckans budget är ${money(amount)}. Minska beloppen med minst ${money(total-amount)}.`;
+    error.classList.remove('hidden');
+    return;
+  }
+  const store=weeklyPlanStore(scope);
+  if(!store[weekKey])store[weekKey]={};
+  store[weekKey].food=food;
+  store[weekKey].fun=fun;
+  localStorage.setItem('ekonomikompis-v1',JSON.stringify(data));
+  render();
+}
+function weeklyAllocationEditor(amount,weekKey,scope){
+  const split=weeklySplitFor(amount,weekKey,scope);
+  return `<div class="week-allocation-editor">
+    <div class="allocation-suggestion">
+      <div class="allocation-suggestion-heading"><span>Förslag på veckofördelning</span><span class="allocation-standard">56 / 44</span></div>
+      <div class="allocation-suggestion-values">
+        <div><i class="suggestion-dot food"></i><span>Mat</span><b>${money(split.food)}</b></div>
+        <div><i class="suggestion-dot fun"></i><span>Nöje / Övrigt</span><b>${money(split.fun)}</b></div>
+      </div>
+    </div>
+    <button type="button" class="allocation-edit-toggle" onclick="this.nextElementSibling.classList.toggle('hidden');this.classList.toggle('is-open')"><span class="allocation-pencil">✎</span> Anpassa fördelningen</button>
+    <div class="allocation-edit-panel hidden">
+      <div class="week-allocation-title">Ändra veckans belopp</div>
+      <div class="allocation-inputs">
+        <label>Mat <input data-field="food" type="number" min="0" step="1" value="${split.food}" oninput="updateAllocationPreview(this.closest('.week-allocation-editor'),${amount})"></label>
+        <label>Nöje / Övrigt <input data-field="fun" type="number" min="0" step="1" value="${split.fun}" oninput="updateAllocationPreview(this.closest('.week-allocation-editor'),${amount})"></label>
+      </div>
+      <div class="allocation-live-summary"><span>Fördelat <b>${money(split.food+split.fun)}</b> av ${money(amount)}</span><strong class="${amount-split.food-split.fun===0?'allocation-even':'allocation-surplus'}">${amount-split.food-split.fun===0?'Fullt fördelat':money(Math.max(0,amount-split.food-split.fun))+' kr kvar att fördela eller spara'}</strong></div>
+      <small>Veckans totala budget: ${money(amount)}. Summan får inte överstiga veckans budget.</small>
+      <div class="allocation-error hidden" role="alert"></div>
+      <button type="button" class="primary allocation-save" onclick="saveWeeklyAllocation('${scope}','${weekKey}',${amount},this)">Spara ändring</button>
+    </div>
+  </div>`;
+}
+function isoWeekNumber(date){
+  const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+  const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  return Math.ceil((((d-yearStart)/86400000)+1)/7);
+}
+function renderWeeklyPlan(t){
+  const today=new Date(),periods=payCyclePeriods(today,0);
+  const upcoming=periods.filter(p=>p.end>today);
+  const categoryKeys=Object.keys(cats);
+  const weightTotal=categoryKeys.reduce((sum,k)=>sum+Math.max(0,n(k)),0);
+  const share=key=>weightTotal>0?Math.max(0,n(key))/weightTotal:1/categoryKeys.length;
+  const txFor=p=>data.transactions.filter(tx=>{
+    const d=String(tx.date||'').slice(0,10);
+    return d>=dateKey(p.start) && d<dateKey(p.end);
+  });
+  // Purchases reduce what remains, but must never increase the planned amount.
+  // Reconstruct the original pool by adding this pay cycle's spending back to
+  // the remaining amount, then subtract spending only in the "left" figure.
+  const cycleBounds=payCycleBounds(today);
+  const cycleStart=dateKey(cycleBounds.start),cycleEnd=dateKey(cycleBounds.end);
+  const cycleTransactions=data.transactions.filter(tx=>{
+    const d=String(tx.date||'').slice(0,10);
+    return d>=cycleStart&&d<cycleEnd;
+  });
+  const cycleSpent=cycleTransactions.reduce((sum,tx)=>sum+(Number(tx.amount)||0),0);
+  const stablePlanPool=Math.max(0,(Number(t.remaining)||0)+cycleSpent);
+  const daysLeft=upcoming.reduce((sum,p)=>{
+    const from=p.start>today?p.start:today;
+    return sum+Math.max(0,Math.round((p.end-from)/dayMs));
+  },0);
+  let assigned=0;
+  const plans=upcoming.map((p,index)=>{
+    const from=p.start>today?p.start:today;
+    const days=Math.max(0,Math.round((p.end-from)/dayMs));
+    const remainingAllocation=index===upcoming.length-1
+      ? Math.round(stablePlanPool)-assigned
+      : Math.round(stablePlanPool*days/Math.max(1,daysLeft));
+    assigned+=remainingAllocation;
+    const transactions=txFor(p);
+    const spent=transactions.reduce((sum,tx)=>sum+(Number(tx.amount)||0),0);
+    const groups=[
+      {label:'Mat',keys:['food'],color:'#4779c7'},
+      {label:'Nöje / Övrigt',keys:['drinks','cigs','other'],color:'#35a47a'}
+    ].map(group=>{
+      const groupSpent=transactions.filter(tx=>group.keys.includes(tx.category)).reduce((sum,tx)=>sum+(Number(tx.amount)||0),0);
+      const split=weeklySplitFor(remainingAllocation,dateKey(p.start),'current');
+      const planned=group.label==='Mat'?split.food:split.fun;
+      return {...group,planned,spent:groupSpent,left:planned-groupSpent};
+    });
+    const allocationTotal=groups.reduce((sum,g)=>sum+g.planned,0);
+    const unallocated=Math.max(0,remainingAllocation-allocationTotal);
+    const amount=remainingAllocation;
+    return {...p,from,days,amount,remainingAllocation,spent,left:amount-spent,groups,unallocated};
+  });
+  const current=plans[0]||null;
+  if(current){
+    $('weeklyLeft').textContent=money(current.left);
+    $('weeklyLeft').className='big '+(current.left<0?'red':'green');
+    $('weeklyPlanned').textContent=money(current.amount);
+    $('weeklyHint').textContent=`${shortDate(current.from)} – ${shortDate(addDays(current.end,-1))}`;
+    $('weekBadge').textContent='Nuvarande vecka';
+    $('weeklyCategories').innerHTML=current.groups.map(group=>`
+      <div class="week-category">
+        <div class="week-category-top"><span>${group.label}</span><b class="${group.left<0?'red':'green'}">${group.left<0?'Över med '+money(-group.left):money(group.left)+' kvar'}</b></div>
+        <div class="progress"><div class="bar" style="width:${group.planned>0?Math.min(100,group.spent/group.planned*100):group.spent>0?100:0}%;background:${group.left<0?'#c34d55':group.color}"></div></div>
+        <small>Planerat ${money(group.planned)} · Köp ${money(group.spent)}</small>
+      </div>`).join('');
+    $('weeklyExample').innerHTML=''; /* The current-week categories above already show this breakdown. */
+    /* Removed duplicate weekly budget summary card. */
+    /* $('weeklyExample').innerHTML=`<div class="week-budget-breakdown">
+      <div class="week-budget-breakdown-head"><span>Veckans budget</span><b>${money(current.amount)}</b></div>
+      <div class="week-budget-breakdown-row"><span><i class="suggestion-dot food"></i> Mat</span><b>${money(current.groups[0]?.planned||0)}</b></div>
+      <div class="week-budget-breakdown-row"><span><i class="suggestion-dot fun"></i> Nöje / Övrigt</span><b>${money(current.groups[1]?.planned||0)}</b></div>
+      <div class="week-budget-breakdown-row unallocated"><span>Ofördelat</span><b>${money(current.unallocated||0)}</b></div>
+    </div>`; */
+  }else{
+    $('weeklyLeft').textContent=money(0);$('weeklyPlanned').textContent=money(0);$('weeklyHint').textContent='Löneperioden är slut';$('weeklyCategories').innerHTML='';$('weeklyExample').innerHTML='';
+  }
+  $('weeklyCount').textContent=`${plans.length} veckor kvar`;
+  $('weeklyPeriods').innerHTML=plans.map((plan,i)=>{
+    const weekKey=dateKey(plan.start);
+    const editor=i===0?'':weeklyAllocationEditor(plan.amount,weekKey,'current');
+    const weekNo=isoWeekNumber(plan.start);
+    return `<article class="week-period week-card ${i===0?'current':''}">
+      <div class="week-card-heading">
+        <div><div class="week-number">VECKA ${weekNo}</div><div class="period-date">${shortDate(plan.from)} – ${shortDate(addDays(plan.end,-1))}</div><div class="period-status">${i===0?'<span class="you-are-here">DU ÄR HÄR</span>':'Kommande vecka'} · ${plan.days} ${plan.days===1?'dag':'dagar'}</div></div>
+        <div class="week-card-total"><span>Veckobudget</span><b>${money(plan.amount)}</b></div>
+      </div>
+      <div class="week-card-allocation">
+        <div><span>Mat</span><b>${money(plan.groups[0]?.planned||0)}</b></div>
+        <div><span>Nöje / Övrigt</span><b>${money(plan.groups[1]?.planned||0)}</b></div>
+        <div class="week-card-unassigned"><span>Ofördelat</span><b>${money(plan.unallocated||0)}</b></div>
+      </div>
+      <div class="week-card-footer"><span>Köp: ${money(plan.spent)}</span><b class="${plan.left<0?'red':'green'}">${plan.left<0?'Över med '+money(-plan.left):money(plan.left)+' kvar'}</b></div>
+      ${editor}
+    </article>`;
+  }).join('')+`<div class="weekly-grand-total"><span>Kvar att fördela till nästa lön</span><b>${money(plans.reduce((sum,plan)=>sum+plan.left,0))}</b></div>`;
+}
+const nextPlanKeys=['income','rent','mobile','gym','food','drinks','cigs','other','buffer','repayment'];
+function nextPayCycleBounds(){
+  const current=payCycleBounds(new Date()),start=current.end;
+  const end=paydayForMonth(start.getFullYear(),start.getMonth()+1);
+  return {start,end};
+}
+function nextPlanValues(){
+  const plan=data.nextMonthPlan||{};
+  const values={};
+  nextPlanKeys.forEach(key=>values[key]=Math.max(0,Number(plan[key]!==undefined?plan[key]:data[key])||0));
+  return values;
+}
+function renderNextEconomicDistribution(){
+  const values={};
+  nextPlanKeys.forEach(key=>values[key]=Math.max(0,Number($('next_'+key)?.value)||0));
+  const extra=customSums(true),fixed=values.rent+values.mobile+values.gym+extra.fixed;
+  const everyday=values.food+values.drinks+values.cigs+values.other+extra.everyday;
+  const remaining=values.income-fixed-values.buffer;
+  const unallocated=remaining-everyday-values.repayment;
+  $('nextEconomicDistribution').innerHTML=`
+   <p class="finance-subtitle">Tryck på en rad för att se vad som ingår. Minus betyder att pengarna dras från nästa månadsinkomsten.</p>
+   <div class="finance-line"><div class="row"><span><b>1. Pengar in efter löneutmätning</b></span><b class="amount green">+${money(values.income)}</b></div></div>
+   <details class="finance-line"><summary><span>2. Fasta kostnader</span><span class="amount red">−${money(fixed)}</span></summary><div class="detail-list">
+    <div class="row"><span>Hyra</span><b>−${money(values.rent)}</b></div><div class="row"><span>Mobil</span><b>−${money(values.mobile)}</b></div><div class="row"><span>Gym</span><b>−${money(values.gym)}</b></div>${itemsForMonth(nextBudgetMonth()).filter(x=>x.type==="fixed").map(x=>`<div class="row"><span>${x.name}</span><b>−${money((data.nextMonthPlan?.customBudgetItems||[]).find(y=>y.id===x.id)?.amount??x.amount)}</b></div>`).join("")}</div></details>
+   <details class="finance-line"><summary><span>3. Planerat sparande</span><span class="amount red">−${money(values.buffer)}</span></summary><div class="detail-list"><div class="row"><span>Buffert som du vill lägga undan</span><b>−${money(values.buffer)}</b></div><p class="muted">Detta är en planerad avsättning. Pengarna flyttas inte automatiskt.</p></div></details>
+   <details class="finance-total month-divider calc-disclosure">
+    <summary><span>Kvar nästa månad</span><span class="amount ${remaining<0?'red':'green'}">${money(remaining)}</span></summary>
+    <div class="calc-explanation"><div><span>Pengar in efter löneutmätning</span><b>+${money(values.income)}</b></div><div><span>Fasta kostnader</span><b>−${money(fixed)}</b></div><div><span>Planerat sparande</span><b>−${money(values.buffer)}</b></div><div class="calc-result"><span>= Kvar nästa månad</span><b>${money(remaining)}</b></div></div>
+   </details>
+   <details class="finance-line"><summary><span>4. Pengar planerade för vardagen</span><span class="amount red">−${money(everyday)}</span></summary><div class="detail-list">
+    ${Object.keys(cats).map(k=>`<div class="row"><span>${cats[k]}</span><b>−${money(values[k])}</b></div>`).join('')}${itemsForMonth(nextBudgetMonth()).filter(x=>x.type==='everyday').map(x=>`<div class="row"><span>${x.name}</span><b>−${money((data.nextMonthPlan?.customBudgetItems||[]).find(y=>y.id===x.id)?.amount??x.amount)}</b></div>`).join('')}</div></details>
+   <details class="finance-line"><summary><span>5. Planerad återbetalning</span><span class="amount red">−${money(values.repayment)}</span></summary><div class="detail-list"><div class="row"><span>Återbetalning till vänner</span><b>−${money(values.repayment)}</b></div></div></details>
+   <details class="finance-total calc-disclosure">
+    <summary><span>Kvar att planera</span><span class="amount ${unallocated<0?'red':'green'}">${money(unallocated)}</span></summary>
+    <div class="calc-explanation"><div><span>Kvar nästa månad</span><b>${money(remaining)}</b></div><div><span>Pengar planerade för vardagen</span><b>−${money(everyday)}</b></div><div><span>Planerad återbetalning</span><b>−${money(values.repayment)}</b></div><div class="calc-result"><span>= Kvar att planera</span><b>${money(unallocated)}</b></div></div>
+   </details>
+   <p class="finance-subtitle" style="margin-top:8px">Fördelningen räknas om direkt när du ändrar något i planeringen ovan. Den påverkar bara den kommande månaden.</p>`;
+}
+function updateNextPlanPreview(){
+  renderNextEconomicDistribution();
+  const values={};
+  nextPlanKeys.forEach(key=>values[key]=Math.max(0,Number($('next_'+key)?.value)||0));
+  const extra=customSums(true),fixed=values.rent+values.mobile+values.gym+extra.fixed;
+  const available=values.income-fixed-values.buffer;
+  const allocated=values.food+values.drinks+values.cigs+values.other+extra.everyday;
+  $('next_available').textContent=money(available);
+  $('next_allocated').textContent=money(allocated);
+  $('next_unallocated').textContent=money(available-allocated);
+  $('next_unallocated').style.color=available-allocated<0?'#c34d55':'#16845b';
+}
+
+function renderNextCustomBudgetInputs(){
+ const host=$('nextCustomBudgetInputs');if(!host)return;
+ const plan=data.nextMonthPlan||{};
+ host.innerHTML=itemsForMonth(nextBudgetMonth()).map(item=>{
+  const saved=(plan.customBudgetItems||[]).find(x=>x.id===item.id);
+  return `<label class="next-custom-item">${item.name} · ${item.type==='fixed'?'Fasta kostnader':'Vardagsbudget'}<input type="number" min="0" data-custom-id="${item.id}" value="${saved?Number(saved.amount)||0:Number(item.amount)||0}"></label>`;
+ }).join('')||'<p class="muted">Inga egna budgetposter ännu. Lägg till dem under Budget.</p>';
+ host.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
+  const id=input.dataset.customId;data.nextMonthPlan=data.nextMonthPlan||{};
+  const items=itemsForMonth(nextBudgetMonth()).map(item=>{const prev=(data.nextMonthPlan.customBudgetItems||[]).find(x=>x.id===item.id);return {id:item.id,amount:item.id===id?Math.max(0,Number(input.value)||0):(prev?Number(prev.amount)||0:Number(item.amount)||0)}});
+  data.nextMonthPlan.customBudgetItems=items;localStorage.setItem('ekonomikompis-v1',JSON.stringify(data));renderNextMonthPlan();
+ }));
+}
+function renderNextMonthPlan(){
+  const bounds=nextPayCycleBounds(),values=nextPlanValues();
+  const monthName=bounds.start.toLocaleDateString('sv-SE',{month:'long',year:'numeric'});
+  $('nextMonthTitle').textContent=monthName.charAt(0).toUpperCase()+monthName.slice(1);
+  $('nextMonthSubtitle').textContent=`Löneperiod ${shortDate(bounds.start)} – ${shortDate(addDays(bounds.end,-1))}`;
+  $('nextMonthDates').textContent=`${shortDate(bounds.start)} – ${shortDate(addDays(bounds.end,-1))}`;
+  nextPlanKeys.forEach(key=>{const el=$('next_'+key);if(el)el.value=values[key]});
+  renderNextCustomBudgetInputs();
+  updateNextPlanPreview();
+  $('nextMonthSavedNote').textContent=data.nextMonthPlan?'Din plan för den här perioden är sparad.':'Första gången visas din nuvarande budget som förslag.';
+  const extra=customSums(true),fixed=values.rent+values.mobile+values.gym+extra.fixed;
+  const available=values.income-fixed-values.buffer;
+  const categoryKeys=Object.keys(cats),nextExtras=itemsForMonth(nextBudgetMonth()).filter(x=>x.type==='everyday'),categoryValues=[...categoryKeys.map(k=>values[k]),...nextExtras.map(x=>Math.max(0,Number((data.nextMonthPlan?.customBudgetItems||[]).find(y=>y.id===x.id)?.amount??x.amount)||0))],budget=categoryValues.reduce((a,b)=>a+b,0);
+  $('nextOverviewRemaining').textContent=money(available);
+  $('nextOverviewBuffer').textContent=money(values.buffer);
+  const stops=[];let accum=0;
+  categoryValues.forEach((v,i)=>{const from=budget?accum/budget*100:0;accum+=v;stops.push(`${chartColor(i)} ${from}% ${budget?accum/budget*100:0}%`)});
+  $('nextDonutChart').innerHTML=budget?`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"><div class="donut-center"><b>${money(budget)}</b><span>budget</span></div></div><div class="legend">${[...categoryKeys.map(k=>cats[k]),...nextExtras.map(x=>x.name)].map((label,i)=>`<div class="legend-item"><i class="dot" style="background:${chartColor(i)}"></i><span>${label}</span><b style="margin-left:auto">${money(categoryValues[i])}</b></div>`).join('')}</div></div>`:'<div class="chart-empty">Lägg in budgetar för att se fördelningen.</div>';
+  $('nextCategoryBars').innerHTML=categoryKeys.map((k,i)=>`<div class="next-budget-row"><div class="row"><b>${cats[k]}</b><span>${money(values[k])}</span></div><small class="muted">Planerad budget · Inga köp registrerade</small></div>`).join('');
+  const totalDays=Math.max(1,Math.round((bounds.end-bounds.start)/dayMs)),periods=[];
+  let cursor=new Date(bounds.start);
+  while(cursor<bounds.end){
+    let daysToSunday=(7-cursor.getDay())%7;
+    if(daysToSunday===0)daysToSunday=7;
+    let end=addDays(cursor,daysToSunday);
+    if(end>bounds.end)end=new Date(bounds.end);
+    periods.push({start:new Date(cursor),end,days:Math.round((end-cursor)/dayMs)});
+    cursor=end;
+  }
+  let allocated=0;
+  const planned=periods.map((period,i)=>{
+    const amount=i===periods.length-1?Math.round(Math.max(0,available))-allocated:Math.round(Math.max(0,available)*period.days/totalDays);
+    allocated+=amount;
+    const split=weeklySplitFor(amount,dateKey(period.start),'next');
+    return {...period,amount,food:split.food,fun:split.fun,unallocated:Math.max(0,amount-split.food-split.fun)};
+  });
+  const first=planned[0];
+  $('nextWeeklyHint').textContent=`${shortDate(first.start)} – ${shortDate(addDays(first.end,-1))}`;
+  $('nextWeeklyLeft').textContent=money(first.amount);
+  $('nextWeeklyPlanned').textContent=money(first.amount);
+  const groups=[{label:'Mat',amount:first.food,color:'#4779c7'},{label:'Nöje / Övrigt',amount:first.fun,color:'#35a47a'}];
+  $('nextWeeklyCategories').innerHTML=groups.map(g=>`<div class="week-category">
+    <div class="week-category-top"><span>${g.label}</span><b class="green">${money(g.amount)} kvar</b></div>
+    <div class="progress"><div class="bar" style="width:${first.amount?g.amount/first.amount*100:0}%;background:${g.color}"></div></div>
+    <small>Planerat ${money(g.amount)} · Köp 0 kr</small>
+  </div>`).join('');
+  // Samma förenklade veckovy som aktuell månad: ingen upprepad budgetruta här.
+  $('nextWeeklyCount').textContent=`${planned.length} veckor`;
+  $('nextWeeklyPeriods').innerHTML=planned.map((period,i)=>`
+    <article class="week-period week-card ${i===0?'current':''}">
+      <div class="week-card-heading">
+        <div><div class="week-number">VECKA ${isoWeekNumber(period.start)}</div>
+          <div class="period-date">${shortDate(period.start)} – ${shortDate(addDays(period.end,-1))}</div>
+          <div class="period-status">Kommande vecka · ${period.days} ${period.days===1?'dag':'dagar'}</div>
+        </div>
+        <div class="week-card-total"><span>Veckobudget</span><b>${money(period.amount)}</b></div>
+      </div>
+      <div class="week-card-allocation">
+        <div><span>Mat</span><b>${money(period.food)}</b></div>
+        <div><span>Nöje / Övrigt</span><b>${money(period.fun)}</b></div>
+        <div class="week-card-unassigned"><span>Ofördelat</span><b>${money(period.unallocated)}</b></div>
+      </div>
+      <div class="week-card-footer"><span>Planerade köp: 0 kr</span><b class="green">${money(period.amount)} kvar</b></div>
+      ${weeklyAllocationEditor(period.amount,dateKey(period.start),'next')}
+    </article>`).join('')+`<div class="weekly-grand-total"><span>Totalt planerat för vardagen</span><b>${money(planned.reduce((sum,period)=>sum+period.amount,0))}</b></div>`;
+}
+function render(){
+ renderCustomBudgetEditor();
+ const t=totals();$('headerIncome').textContent=money(n('income'));$('remaining').textContent=money(t.remaining);$('remaining').className='big '+(t.remaining<0?'red':'green');$('bufferTile').textContent=money(n('buffer'));$('debtTotal').textContent=money(n('debt'));$('debtValue').value=n('debt');$('plannedRepay').value=n('repayment');
+ $('categoryBars').innerHTML=Object.keys(cats).map(k=>{let s=data.transactions.filter(x=>x.category===k).reduce((a,x)=>a+x.amount,0),b=n(k),pct=b?Math.min(100,s/b*100):(s?100:0);return `<div style="margin:12px 0"><div class="row"><b>${cats[k]}</b><span>${money(s)} / ${money(b)}</span></div><div class="progress"><div class="bar" style="width:${pct}%;background:${s>b?'#b94038':'#369b72'}"></div></div><small>${money(b-s)} kvar</small></div>`}).join('');
+ const remainingPlan=t.unallocated;
+ $('summary').innerHTML=`
+ <p class="finance-subtitle">Tryck på en rad för att se vad som ingår. Minus betyder att pengarna dras från månadsinkomsten.</p>
+ <div class="finance-line"><div class="row"><span><b>1. Pengar in efter löneutmätning</b></span><b class="amount green">+${money(n('income'))}</b></div></div>
+ <details class="finance-line"><summary><span>2. Fasta kostnader</span><span class="amount red">−${money(t.fixed)}</span></summary><div class="detail-list">
+ <div class="row"><span>Hyra</span><b>−${money(n('rent'))}</b></div><div class="row"><span>Mobil</span><b>−${money(n('mobile'))}</b></div><div class="row"><span>Gym</span><b>−${money(n('gym'))}</b></div></div></details>
+ <details class="finance-line"><summary><span>3. Planerat sparande</span><span class="amount red">−${money(n('buffer'))}</span></summary><div class="detail-list"><div class="row"><span>Buffert som du vill lägga undan</span><b>−${money(n('buffer'))}</b></div><p class="muted">Detta är en planerad avsättning. Pengarna flyttas inte automatiskt.</p></div></details>
+ <details class="finance-total month-divider calc-disclosure">
+  <summary><span>Kvar denna månad</span><span class="amount ${t.remaining<0?'red':'green'}">${money(t.remaining)}</span></summary>
+  <div class="calc-explanation">
+   <div><span>Pengar in efter löneutmätning</span><b>+${money(n('income'))}</b></div>
+   <div><span>Fasta kostnader</span><b>−${money(t.fixed)}</b></div>
+   <div><span>Planerat sparande</span><b>−${money(n('buffer'))}</b></div>
+   ${t.spent>0?`<div><span>Registrerade köp hittills</span><b>−${money(t.spent)}</b></div>`:''}
+   <div class="calc-result"><span>= Kvar denna månad</span><b>${money(t.remaining)}</b></div>
+  </div>
+ </details>
+ <details class="finance-line"><summary><span>4. Pengar planerade för vardagen</span><span class="amount red">−${money(t.budget)}</span></summary><div class="detail-list">
+ ${Object.keys(cats).map(k=>`<div class="row"><span>${cats[k]}</span><b>−${money(n(k))}</b></div>`).join('')}</div></details>
+ <details class="finance-line"><summary><span>5. Planerad återbetalning</span><span class="amount red">−${money(n('repayment'))}</span></summary><div class="detail-list"><div class="row"><span>Återbetalning till vänner</span><b>−${money(n('repayment'))}</b></div></div></details>
+ <details class="finance-total calc-disclosure">
+  <summary><span>Kvar att planera</span><span class="amount ${t.unallocated<0?'red':'green'}">${money(t.unallocated)}</span></summary>
+  <div class="calc-explanation">
+   <div><span>Kvar denna månad</span><b>${money(t.remaining)}</b></div>
+   <div><span>Pengar planerade för vardagen</span><b>−${money(t.budget)}</b></div>
+   <div><span>Planerad återbetalning</span><b>−${money(n('repayment'))}</b></div>
+   <div class="calc-result"><span>= Kvar att planera</span><b>${money(t.unallocated)}</b></div>
+  </div>
+ </details>
+ <p class="finance-subtitle" style="margin-top:8px">Kvar att planera är det som återstår när vardagsbudgeten och planerad återbetalning dragits från ”Kvar denna månad”. Beloppet ändras automatiskt när du justerar budgeten eller registrerar köp.</p>`;;
+ renderWeeklyPlan(t);
+ renderHistory();
+ updatePaydaySettings();
+ renderNextMonthPlan();
+ drawCharts();
+ const tx=[...data.transactions].reverse();$('recent').innerHTML=tx.length?tx.slice(0,5).map(x=>`<div class="row"><span>${esc(x.name)}<br><small>${cats[x.category]} · ${x.date}</small></span><b>−${money(x.amount)}</b></div>`).join(''):'Inga köp registrerade ännu.';
+ $('allPurchases').innerHTML=tx.length?tx.map(x=>`<div class="row"><span>${esc(x.name)}<br><small>${cats[x.category]} · ${x.date}</small></span><b>−${money(x.amount)}</b><button class="danger" data-delete="${x.id}">Ta bort</button></div>`).join(''):'Inga köp ännu.';
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{data.transactions=data.transactions.filter(x=>x.id!==b.dataset.delete);save()});
+ ['income','rent','mobile','gym','food','drinks','cigs','other','buffer','repayment'].forEach(k=>$(k).value=n(k));
+}
+function renderHistory(){
+  const now=new Date(),currentKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const groups={};
+  data.transactions.forEach(tx=>{
+    const date=String(tx.date||'').slice(0,10),key=date.slice(0,7);
+    if(!key || key>=currentKey) return;
+    (groups[key] ||= []).push(tx);
+  });
+  const keys=Object.keys(groups).sort().reverse();
+  $('historyMonths').innerHTML=keys.length?keys.map(key=>{
+    const list=groups[key].slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const total=list.reduce((s,x)=>s+(Number(x.amount)||0),0);
+    const [y,m]=key.split('-').map(Number);
+    const title=localDate(y,m-1,1).toLocaleDateString('sv-SE',{month:'long',year:'numeric'});
+    return `<div class="card history-month"><h3><span>${title.charAt(0).toUpperCase()+title.slice(1)}</span><span class="history-total">${money(total)}</span></h3>${list.map(tx=>`<div class="row"><span>${esc(tx.name||cats[tx.category]||'Köp')}<br><small>${cats[tx.category]||'Övrigt'} · ${esc(tx.date)}</small></span><b>−${money(tx.amount)}</b></div>`).join('')}<p class="muted">${list.length} köp</p></div>`;
+  }).join(''):'<div class="card history-empty">Inga avslutade månader med registrerade köp ännu.</div>';
+}
+function updatePaydaySettings(){
+  const now=new Date(),bounds=payCycleBounds(now),key=`${bounds.start.getFullYear()}-${String(bounds.start.getMonth()+1).padStart(2,'0')}`;
+  if($('paydayOverride')) $('paydayOverride').value=(data.paydayOverrides&&data.paydayOverrides[key])||'';
+  if($('paydayExplanation')) $('paydayExplanation').textContent=`Aktuell löneperiod: ${dateKey(bounds.start)} – ${dateKey(addDays(bounds.end,-1))}. Nästa automatiska lönedag: ${dateKey(bounds.end)}.`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>$(b.dataset.info).classList.toggle('open'));
+function switchTab(tab){
+  ['home','nextMonthView','history','add','debts','settings'].forEach(k=>$(k).classList.toggle('hidden',k!==tab));
+  document.querySelectorAll('.bottom-nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab && !b.classList.contains('nav-center')));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.bottom-nav [data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('goNextMonth').onclick=()=>{switchTab('nextMonthView');renderNextMonthPlan();};
+$('backCurrentMonth').onclick=()=>switchTab('home');
+
+$('addPurchase').onclick=()=>{let amount=Number($('purchaseAmount').value);if(!(amount>0))return alert('Ange ett belopp över 0 kr.');data.transactions.push({id:String(Date.now()),amount,name:$('purchaseName').value.trim()||cats[$('purchaseCategory').value],category:$('purchaseCategory').value,date:dateKey(new Date())});$('purchaseAmount').value='';$('purchaseName').value='';save();alert('Köpet är registrerat.')};
+nextPlanKeys.forEach(key=>{
+  const field=$('next_'+key);
+  if(field) field.addEventListener('input',updateNextPlanPreview);
+});
+$('saveNextMonthPlan').onclick=()=>{
+  const plan={};
+  nextPlanKeys.forEach(key=>plan[key]=Math.max(0,Number($('next_'+key).value)||0));
+  data.nextMonthPlan=plan;
+  localStorage.setItem('ekonomikompis-v1',JSON.stringify(data));
+  $('nextMonthSavedNote').textContent='Planen är sparad separat och påverkar inte den nuvarande perioden.';
+  updateNextPlanPreview();renderNextMonthPlan();
+  alert('Planen för kommande månad är sparad.');
+};
+$('savePaydayOverride').onclick=()=>{
+  const value=$('paydayOverride').value;
+  if(!value) return alert('Välj ett datum först.');
+  const bounds=payCycleBounds(new Date()),key=`${bounds.start.getFullYear()}-${String(bounds.start.getMonth()+1).padStart(2,'0')}`;
+  data.paydayOverrides={...(data.paydayOverrides||{}),[key]:value};
+  save();alert('Lönedatum sparat för aktuell löneperiod.');
+};
+$('clearPaydayOverride').onclick=()=>{
+  const bounds=payCycleBounds(new Date()),key=`${bounds.start.getFullYear()}-${String(bounds.start.getMonth()+1).padStart(2,'0')}`;
+  if(data.paydayOverrides) delete data.paydayOverrides[key];
+  save();alert('Automatisk lönedag används igen.');
+};
+
+$('saveBudget').onclick=()=>{['income','buffer','repayment'].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));save();alert('Budgeten är sparad.')};
+$('saveDebt').onclick=()=>{data.debt=Math.max(0,Number($('debtValue').value)||0);data.debtHistory.push({date:new Date().toISOString().slice(0,10),debt:data.debt,label:'Justerad'});save()};
+$('addDebt').onclick=()=>{let v=Number($('newDebt').value);if(v>0){data.debt+=v;data.debtHistory.push({date:new Date().toISOString().slice(0,10),debt:data.debt,label:'Nytt lån'});$('newDebt').value='';save();alert('Nytt lån registrerat.')}};
+$('repayDebt').onclick=()=>{let v=Number($('payDebt').value);if(v>0&&v<=data.debt){data.debt-=v;data.debtHistory.push({date:new Date().toISOString().slice(0,10),debt:data.debt,label:'Återbetalning'});$('payDebt').value='';save();alert('Återbetalningen är registrerad.')}else alert('Kontrollera beloppet och aktuell skuld.')};
+$('saveRepay').onclick=()=>{data.repayment=Math.max(0,Number($('plannedRepay').value)||0);save();alert('Återbetalningsplan sparad.')};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ekonomikompis-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());data={...defaults,...obj};save();alert('Backup importerad.')}catch(err){alert('Filen kunde inte läsas.')}};
+$('resetData').onclick=()=>{if(confirm('Vill du radera all Ekonomikompis-data på den här enheten? Exportera gärna en backup först.')){data={...defaults,transactions:[]};save();}};
+render();
+</script>
+</body></html>
